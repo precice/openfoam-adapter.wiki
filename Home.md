@@ -1,15 +1,14 @@
 Welcome to the openfoam-adapter wiki! Here you can find information specific to coupling OpenFOAM with preCICE. For more information about the coupling library, please refer to the [preCICE wiki](https://github.com/precice/precice/wiki).
 
-***
-
 ## Start here
 
-1. Build the OpenFOAM adapter.
-2. Configure and run the adapter.
-3. Follow a tutorial.
+1. [Build the OpenFOAM adapter.](https://github.com/precice/openfoam-adapter/wiki/Building)
+2. [Configure and load the adapter.](https://github.com/precice/openfoam-adapter/wiki/Configuration)
+3. Run a tutorial:
+   * [Tutorial for CHT: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
 
 ## Special topics
 
-* Compatibility with OpenFOAM versions, variants, and features.
-* Compatibility with preCICE versions and features.
-* Extend the adapter.
+* [Compatibility with OpenFOAM versions, variants, and features](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
+* [Compatibility with preCICE versions and features](https://github.com/precice/openfoam-adapter/wiki/Notes-on-preCICE)
+* [Extend the adapter.](https://github.com/precice/openfoam-adapter/wiki/How-to-extend-the-adapter)
