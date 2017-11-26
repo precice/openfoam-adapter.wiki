@@ -42,6 +42,11 @@ for conjugate heat transfer
 can be `Temperature`, `Heat-Flux`, `Sink-Temperature`,
 or `Heat-Transfer-Coefficient`. Values like `Sink-Temperature-Domain1` are also allowed.
 
+For a Dirichlet-Neumann coupling, the `write-data` and `read-data` can be
+either (`Temperature`, `Heat-Flux`) or (`Heat-Flux`, `Temperature`).
+For a Robin-Robin coupling, they can be either (`Heat-Transfer-Coefficient`, `Sink-Temperature`)
+or (`Sink-Temperature`, `Heat-Transfer-Coefficient`).
+
 ## Configuration of the OpenFOAM case
 
 A few changes are required in the configuration of an OpenFOAM case, in order to specify the interfaces and load the adapter. For some solvers, additional parameters may be needed (see "advanced configuration").
