@@ -1,5 +1,3 @@
-This page explains the configuration that is specific to the OpenFOAM adapter. Please refer to the preCICE wiki for [configuring preCICE](https://github.com/precice/precice/wiki/Configuration).
-
 In order to run a coupled simulation, you need to:
 1. prepare a preCICE configuration file (described in the [preCICE configuration](https://github.com/precice/precice/wiki/Configuration)),
 2. prepare an adapter's configuration file,
