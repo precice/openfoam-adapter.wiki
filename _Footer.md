@@ -1,0 +1,1 @@
+More information on [precice.org](http://www.precice.org/). Subscribe to the [preCICE mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice).
