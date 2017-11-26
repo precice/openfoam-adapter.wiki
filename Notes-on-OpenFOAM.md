@@ -12,12 +12,13 @@ OpenFOAM-dev from openfoam.org, build dev-9c48042e85a73 (19/11/2017) is also kno
 The following OpenFOAM versions can compile with
 this adapter but have not been tested:
 
-* OpenFOAM+ v1706 - openfoam.com
+* OpenFOAM v1706 - openfoam.com
 
 The following versions are known to be currently _incompatible_:
 
 * OpenFOAM 3.0.1 - openfoam.org (planned to support)
 * OpenFOAM 2.3.1 - openfoam.org (planned to support)
+* foam-extend
 
 If a version is not listed here, it may still be compatible. Please [let us know](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) if you want to use a version of OpenFOAM not listed here.
 
