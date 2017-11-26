@@ -1,4 +1,6 @@
-The OpenFOAM adapter separates the core functionality (e.g. calling preCICE methods) from the problem-specific methods (e.g. accessing fields and converting quantities). The latter is encapsulated into "modules", which add only a few lines of code in the core.
+The OpenFOAM adapter separates the core functionality (e.g. calling preCICE methods) from the problem-specific methods (e.g. accessing fields and converting quantities). The latter is encapsulated into "modules", which add only a few lines of code in the core. The following, simplified UML diagram gives an overview:
+
+![simplified UML diagram](https://github.com/precice/openfoam-adapter/wiki/images/modules.png)
 
 At the moment the adapter includes only a module for conjugate heat transfer. However, a mechanical fluid-structure interaction module is planned and additional modules can easily be developed.
 
