@@ -103,6 +103,8 @@ These additional parameters may only concern some users is special cases. Keep r
 
 ### Additional properties for some solvers
 
+Some solvers may not read all the material properties that are required for a coupled simulation. These parameters need to be added in the OpenFOAM configuration files, but the solver does not need to read them.
+
 #### Conjugate heat transfer
 
 For conjugate heat transfer, the adapter assumes that a solver belongs to one of the following categories: _compressible_, _incompressible_, or _basic_. Most of the solvers belong in the _compressible_ category and do not need any additional information. The other two need one or two extra parameters, in order to compute the heat flux.
@@ -123,6 +125,8 @@ The value of `k` is connected to the one of `DT`
 and depends on the density (`rho [ 1 -3  0  0 0 0 0 ]`) and heat capacity (`Cp  [ 0  2 -2 -1 0 0 0 ]`). It needs to hold `DT = k / rho / Cp`.
 
 ### Additional parameters in the adapter's configuration file
+
+Some optional parameters can allow the adapter to work with more solvers, whose type is not determined automatically, their fields have different names or they do not work well with some features of the adapter.
 
 #### User-defined solver type
 
