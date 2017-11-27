@@ -16,3 +16,4 @@ _Note:_ make sure to include any additional required libraries in the `LIB_LIBS`
 section of the `Make/options`. Since the adapter is a shared library,
 another missing library will trigger an "undefined symbol" runtime error.
 
+See also [issue #7: Create a module for fluid-structure interaction](https://github.com/precice/openfoam-adapter/issues/7).
