@@ -7,7 +7,7 @@ The following OpenFOAM versions have been tested and are known to work with this
 * OpenFOAM 5.0 - openfoam.org, build 5.x-197d9d3bf20a (30/10/2017)
 * OpenFOAM 4.1 - openfoam.org
 
-OpenFOAM-dev from openfoam.org, build dev-9c48042e85a73 (19/11/2017) is also known to work.
+OpenFOAM-dev from openfoam.org, build dev-17954fc1734a (26/11/2017) is also known to work.
 
 The following OpenFOAM versions can compile with
 this adapter but have not been tested:
