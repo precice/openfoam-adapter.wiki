@@ -168,3 +168,32 @@ functions
 Here we specify that the solver should load the adapter.
 
 Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/) for more information.
+
+## The adapter's configuration file
+
+The [precice-adapter-config.yml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/precice-adapter-config.yml) file needs to be in the top of the case directory. In this case, it contains the following:
+
+```yaml
+participant: Fluid
+
+precice-config-file: precice-config.xml
+
+interfaces:
+- mesh: Fluid-Mesh
+  patches:
+  - interface
+  write-data: Temperature
+  read-data: Heat-Flux
+```
+
+The preCICE configuration file is named [precice-config.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config.xml) and is located in the parent directory, where both simulations are started from. The contents of the adapter's configuration file need to be consistent with those of the preCICE configuration file. This file is described in the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
+
+In this case, we only have one interface. In this, we use the mesh `Fluid-Mesh` (defined in the precice-config.xml). The only OpenFOAM boundary patch that takes part in this interface is named `interface` (defined in the [system/blockMeshDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/blockMeshDict)).
+
+We want to perform a Dirichlet-Neumann coupling. We specify that the Fluid participant should write temperatures and it should read heat fluxes. Therefore:
+* We set `write-data: Temperature` and `read-data: Heat-Flux` for the Fluid.
+* We set `type fixedGradient` for the temperature at the interface for the Fluid.
+* We set `write-data: Heat-Flux` and `read-data: Temperature` for the Solid.
+* We set `type fixedValue` for the temperature at the interface for the Solid.
+
+Read more at the [adapter's configuration](Configuration) page.
