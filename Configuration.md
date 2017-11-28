@@ -5,7 +5,7 @@ In order to run a coupled simulation, you need to:
 4. load the adapter, and
 5. start all the solvers normally, from the same directory, e.g. in two different terminals.
 
-If you prefer, you may find an already prepared case in the `tutorials/` directory. **(TODO: add link to wiki)**
+If you prefer, you may find an already prepared case in the [tutorials/](https://github.com/precice/openfoam-adapter/tree/master/tutorials) directory. See also the description of this case in our [Tutorial for CHT: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate).
 
 You may skip the section _"Advanced configuration"_ in the beginning, as it concerns only special cases.
 
