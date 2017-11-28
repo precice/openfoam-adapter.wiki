@@ -115,6 +115,8 @@ In the `constant/thermophysicalProperties` file, we are mainly interested in the
 
 From these, we see that we only need these three properties to calculate the conductivity:
 
-![Equations for k, Pr, mu](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/equation_k.png)
+![Equation for k, using only Pr, mu, and cp](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/equation_k.png)
+
+In the `constant/turbulenceProperties`, we see that turbulence is disabled. We can enable it by setting `simulationType` to `RAS`. The respective parameters are set in the `RAS` dictionary. Other turbulence models are also supported.
 
 Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/) for more information.
