@@ -19,3 +19,5 @@ or simply run the script `runSolid`.
 Each participant will prepare itself and will pause at the preCICE initialization phase, waiting for the other participant. Then, the simulation will continue. The simulated time is 1s and results are written every 0.2s.
 
 Alternatively, you may start everything in one terminal, using the `Allrun` script. This script waits for both participants to exit and stores their output in the log files `Fluid.log` and `Solid.log`. You may inspect these files at runtime in another terminal using e.g. `tail -f Solid.log`.
+
+After running the simulation, execute `./Allclean` if you want to clean-up.
