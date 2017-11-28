@@ -38,7 +38,10 @@ After installing both OpenFOAM and preCICE, you need to [build the OpenFOAM adap
 
 ## Step 2: Setup solvers
 
-**(TODO)**
+Both cases are already configured. If you want to learn more about the configuration, you may read the following pages:
+
+* [OpenFOAM setup (fluid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))
+* OpenFOAM setup (solid) [coming soon]
 
 ## Step 3: Simulate
 
