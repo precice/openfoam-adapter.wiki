@@ -43,6 +43,8 @@ Both cases are already configured. If you want to learn more about the configura
 * [OpenFOAM setup (fluid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))
 * [OpenFOAM setup (solid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(solid))
 
+Both participants require the [precice-config.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config.xml) file. For more information about this file, see the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
+
 ## Step 3: Simulate
 
 In order to run the example, execute the script `Allrun`. You may see the progress by inspecting the files `Fluid.log` and `Solid.log`. You may also prepare and execute the two simulations in two different terminals, using the scripts `runSolid` and `runFluid`.
