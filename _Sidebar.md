@@ -5,6 +5,10 @@
 * [Configure and load](Configuration)
 * Tutorials
    * [CHT tutorial](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
+      * [Setup Fluid](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))
+      * [Setup Solid](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(solid))
+      * [Run](https://github.com/precice/openfoam-adapter/wiki/Running-the-simulation)
+      * [Visualize](https://github.com/precice/openfoam-adapter/wiki/Visualization)
 
 ## Special topics
 * [Notes on OpenFOAM](Notes-on-OpenFOAM)
