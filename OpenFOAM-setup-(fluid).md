@@ -17,3 +17,28 @@ OpenFOAM reads several configuration files, which are included in a [case direct
     * `fvSolution`: Finite Volume Solution - the numerical solvers' parameters
 * `Fluid.foam`: An empty file that serves as a reference to ParaView
 * `precice-adapter-config.yml`: Our adapter's configuration file
+
+Let's see the most relevant files in more details.
+
+## Mesh generation
+
+The mesh for this case is defined in the [system/blockMeshDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/blockMeshDict) file. This is [one of the ways to define a mesh in OpenFOAM](https://cfd.direct/openfoam/user-guide/mesh#x22-1610005), which does not require a geometry file.
+
+In this file, the section `vertices( ... )` specifies geometry points in the form (x y z).  In the `blocks( ... )` sections, the vertices are used to create blocks:
+
+```c++
+blocks
+(
+    hex (12 0 3 13 15 4 7 14) (81 41 1) simpleGrading (.2 15 1)
+    hex (0 1 2 3 4 5 6 7) (161 41 1) simpleGrading (5 15 1)
+    hex (1 8 9 2 5 10 11 6) (51 41 1) simpleGrading (1 15 1)
+);
+```
+
+* Each line corresponds to a block. 
+* The `hex` means hexahedral cells. 
+* The first set of numbers defines the vertices used for the block and the numbers correspond to the order they were defined in the `vertices`. When defining blocks, the order of the nodes in each block needs to follow the "right-hand rule".
+* The second set of numbers is the cells per (x y z) direction. Here, we only use one cell in the z (depth) direction.
+* The rest of the line defines the cell grading or mesh stretching. Here, the method `simpleGrading` is used. The set of numbers define the ratio of the size of the last cell in each direction to the first one.
+
+In order to generate the mesh, we run `blockMesh`. This is done in the run scripts.
