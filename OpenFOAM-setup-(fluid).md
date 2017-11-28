@@ -119,4 +119,52 @@ From these, we see that we only need these three properties to calculate the con
 
 In the [constant/turbulenceProperties](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/constant/turbulenceProperties), we see that turbulence is disabled. We can enable it by setting `simulationType` to `RAS`. The respective parameters are set in the `RAS` dictionary. Other turbulence models are also supported.
 
+## Control of the simulation
+
+In the [system/controlDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/controlDict) file, we can configure the start, the end, the time step and the write times of the simulation, along with other parameters.
+
+
+```c++
+startFrom       startTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         1;
+
+deltaT          0.01;
+```
+Here we configure that the simulation should start from time=0 (another option would be `startFrom latestTime`) and end at time=1. Since this is a transient solver, this means that the simulated time is 1 second. The `deltaT` is the time step. In this case, the time step length is fixed. If you want a dynamic timestep, [look for the keyword "adjustTimeStep"](https://cfd.direct/openfoam/user-guide/damBreak/#x7-580002.3.6).
+
+```c++
+writeControl    runTime;
+
+writeInterval   0.2;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+
+writePrecision  6;
+
+writeCompression off;
+```
+Here we define the write parameters: 
+* We ask the solver to output every 0.2 seconds of simulated time. 
+* If `purgeWrite` was other than 0, it would only keep the specified number of the latest time directories.
+* The output should be in ascii (not binary) files, with 6 digits of precision. The result files should not be compressed.
+
+```c++
+functions
+{
+    preCICE_Adapter
+    {
+        type preciceAdapterFunctionObject;
+        libs ("libpreciceAdapterFunctionObject.so");
+    }
+}
+```
+Here we specify that the solver should load the adapter.
+
 Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/) for more information.
