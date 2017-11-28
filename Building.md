@@ -17,3 +17,5 @@ _System paths such as `LD_LIBRARY_PATH`, `LIBRARY_PATH` or `CPLUS_INCLUDE_PATH` 
 The `-DADAPTER_DEBUG_MODE` flag inside `ADAPTER_PREP_FLAGS` activates additional debug messages. You may also change the target directory or specify the number of threads to use for the compilation. See the comments in `Allwmake` for more.
 
 In order to upgrade the adapter, or before you build for another OpenFOAM version, run `./Allclean` first. Get the latest version using `git pull`.
+
+[Next: configure and load the adapter](https://github.com/precice/openfoam-adapter/wiki/Configuration)
