@@ -24,7 +24,7 @@ Let's see the most relevant files in more details.
 
 The mesh for this case is defined in the [system/blockMeshDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/blockMeshDict) file. This is [one of the ways to define a mesh in OpenFOAM](https://cfd.direct/openfoam/user-guide/mesh#x22-1610005), which does not require a geometry file.
 
-In this file, the section `vertices( ... )` specifies geometry points in the form (x y z).  In the `blocks( ... )` sections, the vertices are used to create blocks:
+In this file, the section `vertices( ... )` specifies geometry points in the form (x y z), where the values are in meters (unless the ration `convertToMeters` is different than 1).  In the `blocks( ... )` sections, the vertices are used to create blocks:
 
 ```c++
 blocks
@@ -59,3 +59,50 @@ defines a wall boundary, named `interface`, that consists of one face. These num
 In order to generate the mesh, we run `blockMesh`. This is done in the run scripts. You may also check the quality of the mesh using `checkMesh`. The result mesh looks like this:
 
 ![Mesh overview](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/mesh.png)
+
+## Boundary conditions
+
+The boundary conditions are defined in the `0/` directory, in a different file for each field. Note that, if you started the simulation from a later time (e.g. t=500), then you would define them in the `500/` directory.
+
+Let's see what is defined in the `0/T` for the temperature, which participates in the coupling:
+
+```c++
+dimensions      [ 0 0 0 1 0 0 0 ];
+
+internalField   uniform 300;
+
+boundaryField
+{
+    interface
+    {
+        type            fixedGradient;
+        gradient        uniform 0;
+    }
+    inlet
+    {
+        type            fixedValue;
+        value           $internalField;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+...
+    defaultFaces
+    {
+        type            empty;
+    }
+}
+```
+
+The `dimensions` defines the dimensions of the field (their exponents), in the form `[kg m s K mol A cd]` for the SI unit system. OpenFOAM also supports other unit systems. Note that most of the fields that OpenFOAM uses are dimensioned and their conformity is checked during computations.
+
+The `internalField` specifies the values at the cell centers. In this case, we assign the same (`uniform`) value to all the cells (300 K).
+
+The section `boundaryField{ ... }` specifies the boundary conditions. Here we list the following types:
+* The `interface` is set to type `fixedGradient`. This is done because we are going to read heat fluxes on this boundary. See the [adapter's configuration](https://github.com/precice/openfoam-adapter/wiki/Configuration) page for more. The gradient value is overwritten by the adapter.
+* The `inlet` (defined as the left boundary in the `blockMeshDict`) is set to a Dirichlet boundary condition. The temperature is set to be the same as the value set in the `internalField`.
+* In the `outlet` we specify that the temperature does not change anymore. This is equivalent to writing `fixedGradient` with `gradient uniform 0`.
+* The `defaultFaces` covers any faces that have not been defined here. In this case, this matches the front and back boundaries. We are assuming a 2D problem, so we assign the z-boundaries to `empty`.
+
+Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/) for more information.
