@@ -1,4 +1,6 @@
-To build the adapter, you need to install a few dependencies and then execute the `Allwmake` script. See and adjust the configuration in the beginning of the script, if needed (particularly the location of yaml-cpp). _System paths such as `LD_LIBRARY_PATH`, `LIBRARY_PATH` or `CPLUS_INCLUDE_PATH` are currently **not** searched._
+To build the adapter, you need to install a few dependencies and then execute the `Allwmake` script. See and adjust the configuration in the beginning of the script, if needed (particularly the location of yaml-cpp). 
+
+_System paths such as `LD_LIBRARY_PATH`, `LIBRARY_PATH` or `CPLUS_INCLUDE_PATH` are currently **not** searched. ([see issue #1](https://github.com/precice/openfoam-adapter/issues/1))_
 
 1. [Download](https://github.com/precice/openfoam-adapter/archive/master.zip) the adapter _or_ (better) install [git](https://git-scm.com/) and clone this repository: `git clone https://github.com/precice/openfoam-adapter.git`.  
 2. Install the [yaml-cpp](https://github.com/jbeder/yaml-cpp) headers and shared library, preferably from your Linux distribution's repository.
@@ -7,7 +9,7 @@ To build the adapter, you need to install a few dependencies and then execute th
     * In both cases, you need to set its paths in `Allwmake`.
 3. Install the [preCICE](http://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Building).
     * If you want to use preCICE as a static library, remember to setup its dependencies and their paths in `Allwmake`. You need to set the path to Boost and PETSc (if needed) and uncomment the `ADAPTER_PRECICE_DEP="..."` line.
-4. Install an OpenFOAM distribution. [OpenFOAM 5](https://openfoam.org/version/5-0/) is known to be compatible **(TODO: read below for more)**.
+4. Install an OpenFOAM distribution. Read more in [Notes on OpenFOAM](Notes-on-OpenFOAM).
 5. Adjust and then execute the build script: `./Allwmake`.
     * If everything goes well, you will receive a success message.
     * If you receive a message that there were undefined symbols, this probably means that you used preCICE as a static library, but you didn't specify its dependencies correctly.
