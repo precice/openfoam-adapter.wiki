@@ -14,7 +14,7 @@ This test case is two-dimensional, but because OpenFOAM is written for three-dim
 
 A serial-implicit coupling is used, where the fluid participant reads heat fluxes
 and the solid participant reads temperatures. Both participants are executed in
-serial. The simulated time is 1s and results are written every 0.2s.
+serial.
 
 ## Used solvers
 
@@ -47,9 +47,7 @@ Both participants require the [precice-config.xml](https://github.com/precice/op
 
 ## Step 3: Simulate
 
-In order to run the example, execute the script `Allrun`. You may see the progress by inspecting the files `Fluid.log` and `Solid.log`. You may also prepare and execute the two simulations in two different terminals, using the scripts `runSolid` and `runFluid`.
-
-**(TODO)**
+[Run the coupled simulation](https://github.com/precice/openfoam-adapter/wiki/Running-the-simulation).
 
 ## Step 4: Visualize
 
