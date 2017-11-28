@@ -4,21 +4,21 @@ OpenFOAM is project with long history and many forks and we try to support sever
 
 The following OpenFOAM versions have been tested and are known to work with this adapter:
 
-* OpenFOAM 5.0 - openfoam.org, build 5.x-197d9d3bf20a (30/10/2017)
-* OpenFOAM 4.1 - openfoam.org
+* [OpenFOAM 5.0 - openfoam.org](https://openfoam.org/version/5-0/), build 5.x-197d9d3bf20a (30/10/2017)
+* [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
 
-OpenFOAM-dev from openfoam.org, build dev-17954fc1734a (26/11/2017) is also known to work.
+[OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-17954fc1734a (26/11/2017) is also known to work.
 
 The following OpenFOAM versions can compile with
 this adapter but have not been tested:
 
-* OpenFOAM v1706 - openfoam.com
+* [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 
 The following versions are known to be currently _incompatible_:
 
-* OpenFOAM 3.0.1 - openfoam.org (planned to support)
-* OpenFOAM 2.3.1 - openfoam.org (planned to support)
-* foam-extend
+* [OpenFOAM 3.0.1 - openfoam.org](https://openfoam.org/release/3-0-1/) ([planned to support](https://github.com/precice/openfoam-adapter/issues/8))
+* [OpenFOAM 2.3.1 - openfoam.org](https://openfoam.org/release/2-3-1/)/[.com](https://www.openfoam.com/download/release-history.php) ([planned to support](https://github.com/precice/openfoam-adapter/issues/9))
+* [foam-extend](https://sourceforge.net/projects/foam-extend/)
 
 If a version is not listed here, it may still be compatible. Please [let us know](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) if you want to use a version of OpenFOAM not listed here.
 
