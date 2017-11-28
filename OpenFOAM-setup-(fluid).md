@@ -35,8 +35,8 @@ blocks
 );
 ```
 
-* Each line corresponds to a block. 
-* The `hex` means hexahedral cells. 
+* Each line corresponds to a block.
+* The `hex` means hexahedral cells.
 * The first set of numbers defines the vertices used for the block and the numbers correspond to the order they were defined in the `vertices`. When defining blocks, the order of the nodes in each block needs to follow the "right-hand rule".
 * The second set of numbers is the cells per (x y z) direction. Here, we only use one cell in the z (depth) direction.
 * The rest of the line defines the cell grading or mesh stretching. Here, the method `simpleGrading` is used. The set of numbers define the ratio of the size of the last cell in each direction to the first one.
@@ -56,4 +56,6 @@ interface
 
 defines a wall boundary, named `interface`, that consists of one face. These numbers refer again to the geometry points and need to follow the "right-hand rule". We are going to use this boundary as the coupling interface.
 
-In order to generate the mesh, we run `blockMesh`. This is done in the run scripts.
+In order to generate the mesh, we run `blockMesh`. This is done in the run scripts. You may also check the quality of the mesh using `checkMesh`. The result mesh looks like this:
+
+![Mesh overview](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/mesh.png)
