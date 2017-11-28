@@ -64,7 +64,7 @@ In order to generate the mesh, we run `blockMesh`. This is done in the run scrip
 
 The boundary conditions are defined in the `0/` directory, in a different file for each field. Note that, if you started the simulation from a later time (e.g. t=500), then you would define them in the `500/` directory.
 
-Let's see what is defined in the `0/T` for the temperature, which participates in the coupling:
+Let's see what is defined in the [0/T(https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/0/T) for the temperature, which participates in the coupling:
 
 ```c++
 dimensions      [ 0 0 0 1 0 0 0 ];
@@ -109,7 +109,7 @@ The section `boundaryField{ ... }` specifies the boundary conditions. Here we li
 
 It is important to remember that OpenFOAM is not one solver, but rather a collection of solvers, which vary in what [models](https://cfd.direct/openfoam/user-guide/models/#x34-2580007) they support. In this tutorial, we use the solver buoyantPimpleFoam for the fluid, which supports the full spectrum of thermophysical and turbulence models.
 
-In the `constant/thermophysicalProperties` file, we are mainly interested in the values of `Cp` (specific heat), `mu` (dynamic viscosity) and `Pr` (Prandtl number). You may recall for the conductivity, the Prandtl number and the dynamic viscosity:
+In the [constant/thermophysicalProperties](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/constant/thermophysicalProperties) file, we are mainly interested in the values of `Cp` (specific heat), `mu` (dynamic viscosity) and `Pr` (Prandtl number). You may recall for the conductivity, the Prandtl number and the dynamic viscosity:
 
 ![Equations for k, Pr, mu](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/equations_k_Pr_mu.png)
 
@@ -117,6 +117,6 @@ From these, we see that we only need these three properties to calculate the con
 
 ![Equation for k, using only Pr, mu, and cp](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/equation_k.png)
 
-In the `constant/turbulenceProperties`, we see that turbulence is disabled. We can enable it by setting `simulationType` to `RAS`. The respective parameters are set in the `RAS` dictionary. Other turbulence models are also supported.
+In the [constant/turbulenceProperties](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/constant/turbulenceProperties), we see that turbulence is disabled. We can enable it by setting `simulationType` to `RAS`. The respective parameters are set in the `RAS` dictionary. Other turbulence models are also supported.
 
 Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/) for more information.
