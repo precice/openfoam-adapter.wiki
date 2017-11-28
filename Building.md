@@ -18,4 +18,4 @@ The `-DADAPTER_DEBUG_MODE` flag inside `ADAPTER_PREP_FLAGS` activates additional
 
 In order to upgrade the adapter, or before you build for another OpenFOAM version, run `./Allclean` first. Get the latest version using `git pull`.
 
-[Next: configure and load the adapter](https://github.com/precice/openfoam-adapter/wiki/Configuration)
+Next: [configure and load the adapter](https://github.com/precice/openfoam-adapter/wiki/Configuration) or [run a tutorial](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate).
