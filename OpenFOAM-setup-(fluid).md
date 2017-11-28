@@ -41,4 +41,19 @@ blocks
 * The second set of numbers is the cells per (x y z) direction. Here, we only use one cell in the z (depth) direction.
 * The rest of the line defines the cell grading or mesh stretching. Here, the method `simpleGrading` is used. The set of numbers define the ratio of the size of the last cell in each direction to the first one.
 
+In this file we also define the boundaries of the geometry in the `boundary( ... )` section. For example:
+
+```c++
+interface
+{
+    type wall;
+    faces
+    (
+        (4 0 1 5)
+    );
+}
+```
+
+defines a wall boundary, named `interface`, that consists of one face. These numbers refer again to the geometry points and need to follow the "right-hand rule". We are going to use this boundary as the coupling interface.
+
 In order to generate the mesh, we run `blockMesh`. This is done in the run scripts.
