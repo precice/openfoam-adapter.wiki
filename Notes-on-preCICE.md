@@ -4,7 +4,7 @@
 
 Please remember: 
 * If you are using preCICE as a shared library, you need to have it added in your `LD_LIBRARY_PATH`.
-* If you are using preCICE as a static library, you need to specify its dependencies when using building the adapter.
+* If you are using preCICE as a static library, you need to specify its dependencies when [building the adapter](https://github.com/precice/openfoam-adapter/wiki/Building).
 
 These are described in the [building instructions of preCICE](https://github.com/precice/openfoam-adapter/wiki/Building).
 
@@ -17,7 +17,7 @@ some specific features are not yet fully supported.
 
 The nearest-projection mapping is currently not supported by the OpenFOAM adapter,
 as topological information is not yet provided to preCICE. This will be
-implemented in future releases.
+implemented in future releases. (See [issue #2](https://github.com/precice/openfoam-adapter/issues/2))
 
 ### Checkpointing
 
@@ -32,7 +32,7 @@ evaluate the boundaries after reading a checkpoint, for some fields, will lead
 to an error. This is currently known to happen only for the
 `epsilon` field of the kEpsilon turbulence model. In case this field is
 available, it is not tracked and a warning is reported. Please let us
-know if this happens in any other case.
+know if this happens in any other case. (See [issue #4](https://github.com/precice/openfoam-adapter/issues/4))
 
 You may also disable the evaluation of the boundaries after
 reading a checkpoint, by using the `evaluateBoundaries: No` option.
@@ -40,4 +40,4 @@ Additionally, you may disable the checkpointing completely,
 by using the `disableCheckpointing: Yes` option. This tricks preCICE
 by not adding any fields to the checkpoints. You may use this only
 for development purposes, as implicit coupling should always be used
-with checkpointing.
+with checkpointing. (See [Configuration](Configuration))
