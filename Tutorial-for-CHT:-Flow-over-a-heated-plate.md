@@ -51,8 +51,4 @@ Both participants require the [precice-config.xml](https://github.com/precice/op
 
 ## Step 4: Visualize
 
- At the end (or after the first write), execute `paraFoam -case Fluid &` to visualize the channel and add the `Solid.FOAM` file from the ParaView menu. In order to clean
-the results, use the script `Allclean`. An example of the visualized
-expected results can be found in `overview.png`.
-
-**(TODO)**
+After the first results are written (a new time directory will be created), you may [visualize the results](Visualization).
