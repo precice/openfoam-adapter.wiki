@@ -105,4 +105,10 @@ The section `boundaryField{ ... }` specifies the boundary conditions. Here we li
 * In the `outlet` we specify that the temperature does not change anymore. This is equivalent to writing `fixedGradient` with `gradient uniform 0`.
 * The `defaultFaces` covers any faces that have not been defined here. In this case, this matches the front and back boundaries. We are assuming a 2D problem, so we assign the z-boundaries to `empty`.
 
+## Model properties
+
+It is important to remember that OpenFOAM is not one solver, but rather a collection of solvers, which vary in what [models](https://cfd.direct/openfoam/user-guide/models/#x34-2580007) they support. In this tutorial, we use the solver buoyantPimpleFoam for the fluid, which supports the full spectrum of thermophysical and turbulence models.
+
+In the `constant/thermophysicalProperties` file, we are mainly interested in the values of `Cp` (specific heat), `mu` (dynamic viscosity) and `Pr` (Prandtl number).
+
 Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/) for more information.
