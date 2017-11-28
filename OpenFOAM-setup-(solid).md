@@ -15,6 +15,20 @@ The [case directory for the solid](https://github.com/precice/openfoam-adapter/t
 
 Let's see what is different from the [Fluid participant](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid)).
 
+## Boundary conditions
+
+The [0/T](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Solid/0/T) file defines the following for the interface:
+
+```c++
+interface
+{
+    type            fixedValue;
+    value           $internalField;
+}
+```
+
+The `type fixedValue` is important, since we want to read temperature values in this patch. The `value` is not important, as it is overwritten. However, the file reader of ParaView requires a value to be set for the initial time. See the [adapter's configuration](https://github.com/precice/openfoam-adapter/wiki/Configuration) page for more.
+
 ## Model properties
 
 The laplacianFoam is a basic solver, meaning that it does not use any thermophysical or turbulence model libraries. It only solves a laplacian equation, which in this case can model the heat conduction on the solid.
