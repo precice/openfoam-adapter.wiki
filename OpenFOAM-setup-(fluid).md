@@ -64,7 +64,7 @@ In order to generate the mesh, we run `blockMesh`. This is done in the run scrip
 
 The boundary conditions are defined in the `0/` directory, in a different file for each field. Note that, if you started the simulation from a later time (e.g. t=500), then you would define them in the `500/` directory.
 
-Let's see what is defined in the [0/T(https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/0/T) for the temperature, which participates in the coupling:
+Let's see what is defined in the [0/T](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/0/T) for the temperature, which participates in the coupling:
 
 ```c++
 dimensions      [ 0 0 0 1 0 0 0 ];
