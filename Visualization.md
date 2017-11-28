@@ -9,3 +9,7 @@ An example of the visualized expected results can be found in `overview.png`:
 [[https://github.com/precice/openfoam-adapter/raw/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/overview.png|alt=overview]]
 
 Observe that the temperature at the bottom of the plate is 310K and at the inlet 300K. On the interface, the temperature is between these values. An area of higher temperature is formed above the plate, which is shifted towards the front, driven by the flow.
+
+You may use additional filters, such as the _Calculator_ and the _Plot Over Line_, to obtain the distribution of the non-dimensional temperature (T-T_inlet)/(T_solid-T_inlet):
+
+![Plotting the theta on the boundary in ParaView](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/paraview.png)
