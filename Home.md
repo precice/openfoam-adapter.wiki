@@ -6,6 +6,7 @@ Welcome to the openfoam-adapter wiki! Here you can find information specific to 
 2. [Configure and load the adapter.](https://github.com/precice/openfoam-adapter/wiki/Configuration)
 3. Run a tutorial:
    * [Tutorial for CHT: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
+   * More tutorials will be added in the future.
 
 ## Special topics
 
