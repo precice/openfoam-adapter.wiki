@@ -12,7 +12,7 @@ Welcome to the openfoam-adapter wiki! Here you can find information specific to 
 
 * [Compatibility with OpenFOAM versions, variants, and features](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
 * [Compatibility with preCICE versions and features](https://github.com/precice/openfoam-adapter/wiki/Notes-on-preCICE)
-* [Notes for HPC systems](https://github.com/precice/openfoam-adapter/wiki/Notes-for-HPC-systems)
+* [Notes on HPC systems](https://github.com/precice/openfoam-adapter/wiki/Notes-on-HPC-systems)
 * [Extend the adapter.](https://github.com/precice/openfoam-adapter/wiki/How-to-extend-the-adapter)
 
 ![A heat exchanger simulated with OpenFOAM, CalculiX, and preCICE](https://github.com/precice/openfoam-adapter/wiki/images/tutorial/heat-exchanger-streamlines.png)
