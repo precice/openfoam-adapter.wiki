@@ -6,13 +6,9 @@ The following OpenFOAM versions have been tested and are known to work with this
 
 * [OpenFOAM 5.0 - openfoam.org](https://openfoam.org/version/5-0/), build 5.x-197d9d3bf20a (30/10/2017)
 * [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
+* [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 
 [OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-5ea87082f120 (16/12/2017) is also known to work.
-
-The following OpenFOAM versions can compile with
-this adapter but have not been tested:
-
-* [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 
 The following versions are known to be currently _incompatible_:
 
@@ -31,16 +27,16 @@ See also the section "Solver requirements".
 
 ### Compressible
 
-* buoyantPimpleFoam (OF4.1, OF5.0)
-* buoyantSimpleFoam (OF4.1, OF5.0)
+* buoyantPimpleFoam
+* buoyantSimpleFoam
 
 ### Incompressible
 
-* buoyantBoussinesqPimpleFoam (OF4.1, OF5.0)
+* buoyantBoussinesqPimpleFoam
 
 ### Basic
 
-* laplacianFoam (OF4.1, OF5.0)
+* laplacianFoam
 
 ## Solver requirements
 
