@@ -14,6 +14,7 @@ The following versions are known to be currently _incompatible_:
 
 * [OpenFOAM 3.0.1 - openfoam.org](https://openfoam.org/release/3-0-1/) ([planned to support](https://github.com/precice/openfoam-adapter/issues/8))
 * [OpenFOAM 2.3.1 - openfoam.org](https://openfoam.org/release/2-3-1/)/[.com](https://www.openfoam.com/download/release-history.php) ([planned to support](https://github.com/precice/openfoam-adapter/issues/9))
+* [OpenFOAM v1606+ - openfoam.com](https://www.openfoam.com/releases/openfoam-v1606+/) (planned to support)
 * [foam-extend](https://sourceforge.net/projects/foam-extend/)
 
 If a version is not listed here, it may still be compatible. Please [let us know](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) if you want to use a version of OpenFOAM not listed here.
