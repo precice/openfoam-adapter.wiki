@@ -10,7 +10,7 @@ Keep your eyes open for any messages from modules about conflicts with compilers
 
 ### Building the yaml-cpp library
 
-The [yaml-cpp](https://github.com/jbeder/yaml-cpp) library is not avaiable through the module system, so you need to build it (as a shared library), following the instructions on its website.
+The [yaml-cpp](https://github.com/jbeder/yaml-cpp) library is not available through the module system, so you need to build it (as a shared library), following the instructions on its website.
 
 When running CMake, check the compiler versions for C and C++. If they are different than the ones you need (e.g. 4.8.5 instead of 5), you can specify the compilers explicitly. Assuming that running `gcc --version` and `c++ --version` return the version you actually want to use, you can enforce them like this:
 
