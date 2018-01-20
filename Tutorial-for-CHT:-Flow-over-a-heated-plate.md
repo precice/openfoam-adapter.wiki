@@ -2,6 +2,8 @@
 
 This tutorial describes how to run a conjugate heat transfer with OpenFOAM. The files for this tutorial can be found in the [tutorials directory](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam) and are prepared for OpenFOAM 5.
 
+You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki).
+
 ## Case setup
 
 This scenario consists of one fluid and one solid participant.
