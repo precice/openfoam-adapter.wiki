@@ -8,7 +8,7 @@ The following OpenFOAM versions have been tested and are known to work with this
 * [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
 * [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 
-[OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-5ea87082f120 (16/12/2017) is also known to work.
+[OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-907bb58e9f78 (21/01/2018) is also known to work.
 
 The following versions are known to be currently _incompatible_:
 
