@@ -1,4 +1,4 @@
-In order to start the simulation, you may start both solvers normally, in arbitrary order, in their own terminals. A _tiling terminal emulator_ may be handy in this case.
+In order to start the simulation, you may start both solvers normally, in arbitrary order, in their own terminals. A _tiling terminal emulator_ or a _terminal multiplexer_ may be handy in this case.
 
 First of all, you must be in the directory that _contains_ the two cases (`buoyantPimpleFoam-laplacianFoam/`). Both cases need to be started from the same directory.
 
