@@ -186,9 +186,9 @@ interfaces:
   read-data: Heat-Flux
 ```
 
-The preCICE configuration file is named [precice-config.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config.xml) and is located in the parent directory, where both simulations are started from. The contents of the adapter's configuration file need to be consistent with those of the preCICE configuration file. This file is described in the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
+The preCICE configuration file is named `precice-config.xml` (see [precice-config_serial.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config_serial.xml)) and is located in the parent directory, where both simulations are started from. The contents of the adapter's configuration file need to be consistent with those of the preCICE configuration file. This file is described in the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
 
-In this case, we only have one interface. In this, we use the mesh `Fluid-Mesh` (defined in the precice-config.xml). The only OpenFOAM boundary patch that takes part in this interface is named `interface` (defined in the [system/blockMeshDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/blockMeshDict)).
+In this case, we only have one interface. In this, we use the mesh `Fluid-Mesh` (defined in the `precice-config.xml`). The only OpenFOAM boundary patch that takes part in this interface is named `interface` (defined in the [system/blockMeshDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/blockMeshDict)).
 
 We want to perform a Dirichlet-Neumann coupling. We specify that the Fluid participant should write temperatures and it should read heat fluxes. Therefore:
 * We set `write-data: Temperature` and `read-data: Heat-Flux` for the Fluid.
