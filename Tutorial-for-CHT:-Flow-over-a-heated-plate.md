@@ -15,8 +15,7 @@ with a solid plate, which is heated from below at a constant temperature of 310K
 This test case is two-dimensional, but because OpenFOAM is written for three-dimensional simulations, we run a quasi-2D simulation with three dimensional meshes with only one cell in y-direction.
 
 A serial-implicit coupling is used, where the fluid participant reads heat fluxes
-and the solid participant reads temperatures. Both participants are executed in
-serial.
+and the solid participant reads temperatures. Both participants can be executed either in serial or in parallel.
 
 ## Used solvers
 
