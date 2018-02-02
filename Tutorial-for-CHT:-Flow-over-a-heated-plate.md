@@ -27,6 +27,8 @@ The tutorial is prepared for OpenFOAM 5.0 from openfoam.org. OpenFOAM v1706 from
 
 [OpenFOAM website](https://openfoam.org/) (variant from The OpenFOAM Foundation)
 
+[OpenFOAM website](https://www.openfoam.com/) (variant from the ESI Group)
+
 ## Step 1: Install required software
 
 For simulating the described case, the following software is necessary:
