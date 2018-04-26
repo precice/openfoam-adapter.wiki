@@ -1,7 +1,7 @@
 To build the adapter, you need to install a few dependencies and then execute the `Allwmake` script.
 
 1. [Download](https://github.com/precice/openfoam-adapter/archive/master.zip) the adapter _or_ (better) install [git](https://git-scm.com/) and clone this repository: `git clone https://github.com/precice/openfoam-adapter.git`.  
-2. Install the [yaml-cpp](https://github.com/jbeder/yaml-cpp) headers and shared library, preferably from your Linux distribution's repository.
+2. Install the latest [yaml-cpp](https://github.com/jbeder/yaml-cpp) headers and shared library, preferably from your Linux distribution's repository. (at least yaml-cpp 0.5.x)
     * **If you use Boost >= 1.67, you also need yaml-cpp >= 0.6** (read more [here](https://github.com/precice/openfoam-adapter/issues/18)).
     * If you are using Ubuntu (and Boost < 1.67), you are looking for the package `libyaml-cpp-dev`.
     * If you want to build yaml-cpp from source, you need to build it as a _shared_ library.
