@@ -5,7 +5,7 @@ To build the adapter, you need to install a few dependencies and then execute th
     * **If you use Boost >= 1.67, you also need yaml-cpp >= 0.6** (read more [here](https://github.com/precice/openfoam-adapter/issues/18#issuecomment-384728248)).
     * If you are using Ubuntu (and Boost < 1.67), you are looking for the package `libyaml-cpp-dev`.
     * If you want to build yaml-cpp from source, you need to build it as a _shared_ library.
-3. Install the [preCICE](http://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Building).
+3. Install the [preCICE](https://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Building).
     * If you want to use preCICE as a static library, check and adjust its dependencies in `Allwmake` (`ADAPTER_PRECICE_DEP`).
 4. Install an OpenFOAM distribution. Read more in [Notes on OpenFOAM](Notes-on-OpenFOAM).
 5. Execute the build script: `./Allwmake`.
