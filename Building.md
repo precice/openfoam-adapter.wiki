@@ -7,11 +7,12 @@ To build the adapter, you need to install a few dependencies and then execute th
     * If you want to build yaml-cpp from source, you need to build it as a _shared_ library.
 3. Install the [preCICE](https://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Building).
     * If you want to use preCICE as a static library, check and adjust its dependencies in `Allwmake` (`ADAPTER_PRECICE_DEP`).
-4. Install an OpenFOAM distribution. Read more in [Notes on OpenFOAM](Notes-on-OpenFOAM).
+4. Install an OpenFOAM distribution. For example, [read the instructions for openfoam.org on Ubuntu](https://openfoam.org/download/5-0-ubuntu/). See also the sections "User Configuration" and "Getting Started". Read more in [Notes on OpenFOAM](Notes-on-OpenFOAM).
 5. Execute the build script: `./Allwmake`.
     * See and adjust the configuration in the beginning of the script first, if needed.
     * If everything goes well, you will receive a success message.
     * If you receive a message that there were undefined symbols, this probably means that you used preCICE as a static library, but you didn't specify its dependencies correctly.
+    * In any case, make sure that your OpenFOAM environment is loaded correctly (e.g. see the `WM_PROJECT_VERSION` value in the beginning of the `Allwmake` output).
 
 *Note:* If any dependencies are not installed in the standard system paths, the locations of their headers need to be specified in the `CPLUS_INCLUDE_PATH` and of their libraries in the `LIBRARY_PATH` or `LD_LIBRARY_PATH`.
 
