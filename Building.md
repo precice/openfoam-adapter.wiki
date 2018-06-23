@@ -58,7 +58,7 @@ Starting time loop
  Unknown function type preciceAdapterFunctionObject
 ```
 
-then this probably means that something went wrong during the building of the OpenFOAM adapter. Check the files `wmake.log` and `ldd.log`. Note that the simulation will continue without loading the adapter, but there will be no coupling.
+then this probably means that something went wrong while building the OpenFOAM adapter. Check the files `wmake.log` and `ldd.log`. Note that the simulation will continue without loading the adapter and there will be no coupling.
 
 ### wmkdep: could not open file X
 
