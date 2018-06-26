@@ -6,6 +6,7 @@ The following OpenFOAM versions have been tested and are known to work with this
 
 * [OpenFOAM 5.0 - openfoam.org](https://openfoam.org/version/5-0/), build 5.x-197d9d3bf20a (30/10/2017)
 * [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
+* [OpenFOAM v1712 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1712/)
 * [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 
 [OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-883687dd2706 (28/01/2018) is also known to work.
