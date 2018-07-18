@@ -10,7 +10,7 @@ The following OpenFOAM versions have been tested and are known to work with this
 * [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 * [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
 
-[OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-883687dd2706 (28/01/2018) is also known to work. However, newer builds are currently incompatible, but planned to support (see [issue](https://github.com/precice/openfoam-adapter/issues/21)).
+[OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-883687dd2706 (28/01/2018) is also known to work. However, newer builds (as well as OpenFOAM 6) are currently incompatible, but planned to support soon (see [issue](https://github.com/precice/openfoam-adapter/issues/21)).
 
 The following versions are known to be currently _incompatible_:
 
