@@ -11,7 +11,7 @@ To build the adapter, you need to install a few dependencies and then execute th
       ```
 3. Install the [preCICE](https://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Building).
     * If you want to use preCICE as a static library, check and adjust its dependencies in `Allwmake` (`ADAPTER_PRECICE_DEP`).
-4. Install an OpenFOAM distribution. For example, [read the instructions for openfoam.org on Ubuntu](https://openfoam.org/download/5-0-ubuntu/). See also the sections "User Configuration" and "Getting Started". Read more in [Notes on OpenFOAM](Notes-on-OpenFOAM).
+4. Install an OpenFOAM distribution. For example, [read the instructions for openfoam.org on Ubuntu](https://openfoam.org/download/5-0-ubuntu/). See also the sections "User Configuration" and "Getting Started". Read more in [Notes on OpenFOAM](Notes-on-OpenFOAM) (hint: not yet compatible with OpenFOAM 6).
 5. Execute the build script: `./Allwmake`.
     * See and adjust the configuration in the beginning of the script first, if needed.
     * If everything goes well, you will receive a success message.
