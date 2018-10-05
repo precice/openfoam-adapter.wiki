@@ -2,7 +2,7 @@ OpenFOAM is project with long history and many forks and we try to support sever
 
 ## Compatible OpenFOAM versions
 
-The following OpenFOAM versions have been tested and are known to work with this adapter:
+The following OpenFOAM versions have been tested and are known to work out-of-the-box with this adapter:
 
 * [OpenFOAM v1806 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1806/) (see also preCICE issue [#128](https://github.com/precice/precice/issues/128))
 * [OpenFOAM v1712 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1712/) (see also preCICE issue [#128](https://github.com/precice/precice/issues/128))
@@ -10,7 +10,10 @@ The following OpenFOAM versions have been tested and are known to work with this
 * [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 * [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
 
-[OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-883687dd2706 (28/01/2018) is also known to work. However, newer builds (as well as OpenFOAM 6) are currently incompatible, but planned to support soon (see [issue](https://github.com/precice/openfoam-adapter/issues/21)).
+We are looking for a nice way to support multiple versions at the same time (see [this issue](https://github.com/precice/openfoam-adapter/issues/32)). In the meantime, the following OpenFOAM versions work but are seen as special cases:
+
+* [OpenFOAM 6 - openfoam.org](https://openfoam.org/version/6/): A compatible adapter is provided in the [OpenFOAM6 branch](https://github.com/precice/openfoam-adapter/tree/OpenFOAM6) (see [issue](https://github.com/precice/openfoam-adapter/issues/21)).
+* [OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/), build dev-883687dd2706 (28/01/2018) is also known to work. However, newer builds are currently incompatible, but planned to support soon.
 
 The following versions are known to be currently _incompatible_:
 
