@@ -6,7 +6,7 @@ You may also find [more tutorials on the preCICE wiki](https://github.com/precic
 
 ## Case setup
 
-This scenario consists of one fluid and one solid participant.
+This scenario consists of one fluid and one solid participant and it is described by Vynnycky et al. [1].
 A fluid enters in a channel with temperature 300K, where it comes in contact
 with a solid plate, which is heated from below at a constant temperature of 310K.
 
@@ -55,3 +55,7 @@ Both participants require the `precice-config.xml` file. Since we provide both a
 ## Step 4: Visualize
 
 After the first results are written (a new time directory will be created), you may [visualize the results](Visualization).
+
+[1] M. Vynnycky, S. Kimura, K. Kanev, and I. Pop. Forced convection heat transfer from
+a flat plate: the conjugate problem. International Journal of Heat and Mass Transfer,
+41(1):45 – 59, 1998.
