@@ -46,7 +46,7 @@ Both cases are already configured. If you want to learn more about the configura
 * [OpenFOAM setup (fluid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))
 * [OpenFOAM setup (solid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(solid))
 
-Both participants require the `precice-config.xml` file. Since we provide both a serial and a parallel version of the tutorial, this is a link that points either to [precice-config_serial.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config_serial.xml) or to [precice-config_parallel.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config_parallel.xml), depending on which script is used to run the case. For more information about this file, see the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
+Both participants require the `precice-config.xml` file. Since we provide both a serial and a parallel version of the tutorial, this is a link that points either to [precice-config_serial.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config_serial.xml) or to [precice-config_parallel.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config_parallel.xml), depending on which script is used to run the case. For more information about this file, see the [preCICE wiki](https://github.com/precice/precice/wiki/Basic-Configuration).
 
 ## Step 3: Simulate
 
