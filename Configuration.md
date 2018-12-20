@@ -26,6 +26,8 @@ interfaces:
   patches: [interface]
   write-data: Temperature
   read-data: Heat-Flux
+
+CHTenabled: true
 ```
 
 The `participant` needs to be the same as the one specified in the `precice-config-file`,
@@ -46,6 +48,8 @@ For a Dirichlet-Neumann coupling, the `write-data` and `read-data` can be
 either (`Temperature`, `Heat-Flux`) or (`Heat-Flux`, `Temperature`).
 For a Robin-Robin coupling, they can be either (`Heat-Transfer-Coefficient`, `Sink-Temperature`)
 or (`Sink-Temperature`, `Heat-Transfer-Coefficient`).
+
+The `CHTenabled` enables the Conjugate Heat Transfer module. There is also a Fluid-Structure Interaction module (**todo: add more information when `FSI` is merged**).
 
 ## Configuration of the OpenFOAM case
 
