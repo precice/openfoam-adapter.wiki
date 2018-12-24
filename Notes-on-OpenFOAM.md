@@ -1,3 +1,5 @@
+:construction: **Νote:** We are about to add support for fluid-structure interaction simulations (see [#56](https://github.com/precice/openfoam-adapter/pull/56)). This page is under reconstruction. :construction:
+
 OpenFOAM is project with long history and many forks and we try to support several versions and variants. Here you may find a list of compatible versions, as well as notes on some features that may not be supported in a coupled simulation at the moment.
 
 ## Compatible OpenFOAM versions
@@ -17,9 +19,10 @@ We are looking for a [nice way to support multiple versions at the same time](ht
 
 The following versions are known to be currently _incompatible_:
 
+* [OpenFOAM v1812 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1812/) ([planned to support soon](https://github.com/precice/openfoam-adapter/issues/59))
 * [OpenFOAM 3.0.1 - openfoam.org](https://openfoam.org/release/3-0-1/) ([planned to support](https://github.com/precice/openfoam-adapter/issues/8))
 * [OpenFOAM 2.3.1 - openfoam.org](https://openfoam.org/release/2-3-1/)/[.com](https://www.openfoam.com/download/release-history.php) ([planned to support](https://github.com/precice/openfoam-adapter/issues/9))
-* [OpenFOAM v1606+ - openfoam.com](https://www.openfoam.com/releases/openfoam-v1606+/) (planned to support)
+* [OpenFOAM v1606+ - openfoam.com](https://www.openfoam.com/releases/openfoam-v1606+/)
 * [foam-extend](https://sourceforge.net/projects/foam-extend/)
 
 If a version is not listed here, it may still be compatible. Please [let us know](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) if you want to use a version of OpenFOAM not listed here.
@@ -29,7 +32,7 @@ If a version is not listed here, it may still be compatible. Please [let us know
 The following OpenFOAM solvers (in the respective OpenFOAM versions) are known to work with the adapter. However, more solvers may be compatible.
 See also the section "Solver requirements".
 
-### Heat Transfer
+### Conjugate heat transfer
 
 ### Compressible
 
@@ -44,10 +47,18 @@ See also the section "Solver requirements".
 
 * laplacianFoam
 
+## Fluid-structure interaction
+
+### Incompressible
+
+* pimpleFoam / pimpleDyMFoam
+
+Please note that the `*DyMFoam` dynamic mesh solvers were deprecated and merged into the respective standard solvers in [OpenFOAM 6](https://www.openfoam.com/releases/openfoam-v1812/) and [OpenFOAM v1806](https://www.openfoam.com/documentation/user-upgrade-guide.php). The adapter-specific configuration is not affected, but you need to choose the correct one for your OpenFOAM version.
+
 ## Solver requirements
 
 The adapter can be loaded by any official OpenFOAM solver, but there are some
-requirements to use a solver for conjugate heat transfer simulations.
+requirements to use a solver for conjugate heat transfer simulations. See also [Configuration](Configuration).
 
 First of all, the solver needs to be able to simulate heat transfer. This means
 that the solver should create a Temperature field (named `T`) and provide
@@ -68,6 +79,9 @@ Assumptions:
 are provided.
 
 ### Incompressible turbulent flow solvers
+
+#### Conjugate heat transfer
+
 For example `buoyantBoussinesqPimpleFoam` or `buoyantBoussinesqSimpleFoam`.
 These solvers simulate heat transfer but do not compute the effective thermal
 conductivity, as they don't know the density of the fluid or the
@@ -91,6 +105,10 @@ are provided.
 * The turbulent thermal diffusivity is a registered IOObject named `alphat`.
 If it is not found, then only the laminar part of the thermal diffusivity is
 used (a warning is triggered in this case).
+
+#### Fluid-structure interaction
+
+For incompressible solvers (e.g. `pimpleFoam`), the adapter tries expects the kinematic viscosity `nu` and the density `rho` in the `constant/transportProperties` file. See also [Configuration](Configuration#fluid-structure-interaction).
 
 ### Basic solvers
 For example `laplacianFoam` can simulate heat transfer, using a
@@ -198,6 +216,7 @@ functions
 As soon as OpenFOAM writes the results, it will not try to write again
 if the time takes the same value again. Therefore, during an implicit
 coupling, we write again when the coupling timestep is complete.
+See also a [relevant issue](https://github.com/precice/openfoam-adapter/issues/34).
 
 ### Adjustable timestep and modifiable runTime
 
