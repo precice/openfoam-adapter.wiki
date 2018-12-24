@@ -2,7 +2,7 @@ The OpenFOAM adapter separates the core functionality (e.g. calling preCICE meth
 
 ![simplified UML diagram](https://github.com/precice/openfoam-adapter/wiki/images/modules.png)
 
-At the moment the adapter includes only a module for conjugate heat transfer. However, a mechanical fluid-structure interaction module is planned and additional modules can easily be developed.
+While in the begining the adapter only included a module for conjugate heat transfer, [a module for fluid-structure interaction has been added since then](https://github.com/precice/openfoam-adapter/pull/56). A fluid-fluid coupling module is also planned.
 
 In case you just want to couple a different variable, you need to create a new
 coupling data user class in the `preciceAdapter::CHT` namespace or in a new one.
