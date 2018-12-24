@@ -184,6 +184,8 @@ interfaces:
   - interface
   write-data: Temperature
   read-data: Heat-Flux
+
+CHTenabled: true
 ```
 
 The preCICE configuration file is named `precice-config.xml` (see [precice-config_serial.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config_serial.xml)) and is located in the parent directory, where both simulations are started from. The contents of the adapter's configuration file need to be consistent with those of the preCICE configuration file. This file is described in the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
