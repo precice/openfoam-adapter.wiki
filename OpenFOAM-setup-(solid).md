@@ -54,8 +54,10 @@ interfaces:
 - mesh: Solid-Mesh
   patches:
   - interface
-  write-data: Heat-Flux
-read-data: Temperature
+    write-data: Heat-Flux
+    read-data: Temperature
+
+CHTenabled: true
 ```
 
 Again, we want to perform a Dirichlet-Neumann coupling. We specify that the Solid participant should write heat fluxes and it should read temperatures. Therefore:
