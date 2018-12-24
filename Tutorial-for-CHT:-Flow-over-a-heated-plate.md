@@ -10,7 +10,7 @@ This scenario consists of one fluid and one solid participant and it is describe
 A fluid enters in a channel with temperature 300K, where it comes in contact
 with a solid plate, which is heated from below at a constant temperature of 310K.
 
-[[https://github.com/precice/openfoam-adapter/raw/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/overview.png|alt=overview]]
+[[https://github.com/precice/openfoam-adapter/wiki/images/tutorial/openfoam-openfoam_flat_plate_surface_T.png|alt=overview]]
 
 This test case is two-dimensional, but because OpenFOAM is written for three-dimensional simulations, we run a quasi-2D simulation with three dimensional meshes with only one cell in y-direction.
 
