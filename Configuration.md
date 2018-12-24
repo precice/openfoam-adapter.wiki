@@ -1,3 +1,5 @@
+:construction: **Νote:** We are about to add support for fluid-structure interaction simulations (see [#56](https://github.com/precice/openfoam-adapter/pull/56)). This page is under reconstruction. :construction:
+
 In order to run a coupled simulation, you need to:
 1. prepare a preCICE configuration file (described in the [preCICE configuration](https://github.com/precice/precice/wiki/Configuration)),
 2. prepare an adapter's configuration file,
@@ -7,7 +9,7 @@ In order to run a coupled simulation, you need to:
 
 If you prefer, you may find an already prepared case in the [tutorials/](https://github.com/precice/openfoam-adapter/tree/master/tutorials) directory. See also the description of this case in our [Tutorial for CHT: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate).
 
-You may skip the section _"Advanced configuration"_ in the beginning, as it concerns only special cases.
+You may skip the section _"Advanced configuration"_ in the beginning, as it only concerns special cases.
 
 
 ## The adapter's configuration file
@@ -28,6 +30,7 @@ interfaces:
   read-data: Heat-Flux
 
 CHTenabled: true
+FSIenabled: false
 ```
 
 The `participant` needs to be the same as the one specified in the `precice-config-file`,
@@ -39,17 +42,20 @@ In the `interfaces`, a list with the coupled interfaces is provided.
 The `mesh` needs to be the same as the one specified in the `precice-config-file`.
 The `patches` specifies a list of the names of the OpenFOAM boundary patches that are
 participating in the coupled simulation. These need to be defined in the files
-included in the `0/` directory. The values for `write-data` and `read-data`
+included in the `0/` directory. 
+
+The values for `write-data` and `read-data`
 for conjugate heat transfer
 can be `Temperature`, `Heat-Flux`, `Sink-Temperature`,
 or `Heat-Transfer-Coefficient`. Values like `Sink-Temperature-Domain1` are also allowed.
-
 For a Dirichlet-Neumann coupling, the `write-data` and `read-data` can be
 either (`Temperature`, `Heat-Flux`) or (`Heat-Flux`, `Temperature`).
 For a Robin-Robin coupling, they can be either (`Heat-Transfer-Coefficient`, `Sink-Temperature`)
 or (`Sink-Temperature`, `Heat-Transfer-Coefficient`).
 
-The `CHTenabled` enables the Conjugate Heat Transfer module. There is also a Fluid-Structure Interaction module (**todo: add more information when `FSI` is merged**).
+For fluid-structure interaction, `write-data` can only be `Force` (with any postfix), while `read-data` can be `Displacement`, as well as `DisplacementDelta` (with any postfix).
+
+The `CHTenabled` enables the conjugate heat transfer module (defaults to `false`). The `FSIenabled` enables the fluid-structure interaction module (defaults to `false`). One needs to activate at least one of them, even though using both at the same time has not been tested.
 
 ## Configuration of the OpenFOAM case
 
@@ -58,9 +64,13 @@ A few changes are required in the configuration of an OpenFOAM case, in order to
 ### Boundary conditions
 
 The type of the `read-data` needs to be in accordance with the respective boundary
-conditions set for each field in the `0/` directory of the case. For conjugate heat transfer, use the following:
+conditions set for each field in the `0/` directory of the case.
 
-* For `read-data: Temperature`, use `type: fixedValue` for the `interface` in `0/T`.
+Read the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/boundaries/) for more on boundary conditions.
+
+#### CHT
+
+* For `read-data: Temperature`, use `type fixedValue` for the `interface` in `0/T`.
 OpenFOAM requires that you also give a (redundant) `value`, but the adapter
 will overwrite it. ParaView uses this value for the initial time. As a placeholder, you can e.g. use the value from the internalField.
 ```c++
@@ -71,7 +81,7 @@ interface
 }
 ```
 
-* For `read-data: Heat-Flux`, use `type: fixedGradient` for the `interface` in `0/T`.
+* For `read-data: Heat-Flux`, use `type fixedGradient` for the `interface` in `0/T`.
 OpenFOAM requires that you also give a (redundant) `gradient`, but the adapter will overwrite it.
 ```c++
 interface
@@ -81,7 +91,7 @@ interface
 }
 ```
 * For `read-data: Sink-Temperature` or `Heat-Transfer-Coefficient`, use
-`type: mixed` for the `interface` in `0/T`. OpenFOAM requires that you also give (redundant) values for
+`type mixed` for the `interface` in `0/T`. OpenFOAM requires that you also give (redundant) values for
 `refValue`, `refGradient`, and `valueFraction`, but the adapter will overwrite them.
 ```c++
 interface
@@ -93,7 +103,35 @@ interface
 }
 ```
 
-Read the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/boundaries/) for more on boundary conditions.
+#### FSI
+
+* For `read-data: Displacement` or `DisplacementDelta`, you need the following: 
+   * `type movingWallVelocity` for the interface (e.g. `flap`) in `0/U`,
+   * `type fixedValue` for the interface (e.g. `flap`) in the `0/pointDisplacement`, and
+   * `solver displacementLaplacian` in the `constant/dynamicMeshDict`.
+ 
+```c++
+// File 0/U
+interface
+{
+    type            movingWallVelocity;
+    value           uniform (0 0 0);
+}
+
+// File 0/pointDisplacement
+interface
+{
+    type            fixedValue;
+    value           $internalField;
+}
+
+// File constant/dynamicMeshDict
+dynamicFvMesh       dynamicMotionSolverFvMesh;
+motionSolverLibs    ("libfvMotionSolvers.so");
+solver              displacementLaplacian;
+```
+
+
 
 ### Load the adapter
 
@@ -143,6 +181,14 @@ Do not delete the, already provided in the pure solver, `DT`, as `laplacianFoam`
 The value of `k` is connected to the one of `DT`
 and depends on the density (`rho [ 1 -3  0  0 0 0 0 ]`) and heat capacity (`Cp  [ 0  2 -2 -1 0 0 0 ]`). It needs to hold `DT = k / rho / Cp`.
 
+#### Fluid-structure interaction
+
+Currently, the adapter's FSI functionality only supports incompressible solvers. In this context, it tries to read uniform values for the kinematic viscosity and density from the `constant/transportProperties` dictionary:
+```c++
+nu              nu [ 0 2 -1 0 0 0 0 ] 1e-03;
+rho             rho [1 -3 0 0 0 0 0] 1e-0;
+```
+
 ### Additional parameters in the adapter's configuration file
 
 Some optional parameters can allow the adapter to work with more solvers, whose type is not determined automatically, their fields have different names or they do not work well with some features of the adapter.
@@ -159,7 +205,7 @@ solverType: compressible
 ```
 
 This will force the adapter use the boundary condition implementations
-for the respective type.
+for the respective type. Not such option is currently available for FSI simulations.
 
 #### Parameters and fields with different names
 
