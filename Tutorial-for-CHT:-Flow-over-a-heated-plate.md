@@ -1,6 +1,6 @@
 # Tutorial for a coupled simulation with OpenFOAM
 
-This tutorial describes how to run a conjugate heat transfer with OpenFOAM. The files for this tutorial can be found in the [tutorials directory](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam) and are prepared for OpenFOAM 5. [Newer versions are also known to work.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
+This tutorial describes how to run a conjugate heat transfer coupled simulation with OpenFOAM. The files for this tutorial can be found in the [tutorials directory](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam) and are prepared for OpenFOAM 5. [Newer versions are also known to work.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
 
 You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki).
 
