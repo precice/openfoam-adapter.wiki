@@ -1,13 +1,11 @@
-:construction: **Νote:** This page is under reconstruction. :construction:
-
 OpenFOAM is project with long history and many forks and we try to support several versions and variants. Here you may find a list of compatible versions, as well as notes on some features that may not be supported in a coupled simulation at the moment.
 
 ## Compatible OpenFOAM versions
 
 The following OpenFOAM versions have been tested and are known to work out-of-the-box with this adapter:
 
-* [OpenFOAM v1806 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1806/) (see also preCICE issue [#128](https://github.com/precice/precice/issues/128))
-* [OpenFOAM v1712 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1712/) (see also preCICE issue [#128](https://github.com/precice/precice/issues/128))
+* [OpenFOAM v1806 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1806/)
+* [OpenFOAM v1712 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1712/)
 * [OpenFOAM 5.0 - openfoam.org](https://openfoam.org/version/5-0/), build 5.x-197d9d3bf20a (30/10/2017)
 * [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 * [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
