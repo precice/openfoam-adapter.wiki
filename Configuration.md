@@ -1,5 +1,3 @@
-:construction: **Νote:** We are about to add support for fluid-structure interaction simulations (see [#56](https://github.com/precice/openfoam-adapter/pull/56)). This page is under reconstruction. :construction:
-
 In order to run a coupled simulation, you need to:
 1. prepare a preCICE configuration file (described in the [preCICE configuration](https://github.com/precice/precice/wiki/Configuration)),
 2. prepare an adapter's configuration file,
@@ -25,6 +23,7 @@ precice-config-file: /path/to/precice-config.xml
 
 interfaces:
 - mesh: Fluid-Mesh
+  locations: faceCenters
   patches: [interface]
   write-data: Temperature
   read-data: Heat-Flux
@@ -43,6 +42,8 @@ The `mesh` needs to be the same as the one specified in the `precice-config-file
 The `patches` specifies a list of the names of the OpenFOAM boundary patches that are
 participating in the coupled simulation. These need to be defined in the files
 included in the `0/` directory. 
+
+The `locations` field is optional and its default value is `faceCenters` (with `faceCentres` also accepted), signifying that the interface mesh is defined on the cell face centers. The alternative option is `faceNodes`, which defines the mesh on the face nodes and is needed e.g. for reading displacements in an FSI scenario.
 
 The values for `write-data` and `read-data`
 for conjugate heat transfer
