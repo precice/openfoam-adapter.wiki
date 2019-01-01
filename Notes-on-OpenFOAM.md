@@ -1,4 +1,4 @@
-:construction: **Νote:** We are about to add support for fluid-structure interaction simulations (see [#56](https://github.com/precice/openfoam-adapter/pull/56)). This page is under reconstruction. :construction:
+:construction: **Νote:** This page is under reconstruction. :construction:
 
 OpenFOAM is project with long history and many forks and we try to support several versions and variants. Here you may find a list of compatible versions, as well as notes on some features that may not be supported in a coupled simulation at the moment.
 
