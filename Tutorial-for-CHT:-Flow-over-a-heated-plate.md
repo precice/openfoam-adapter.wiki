@@ -56,6 +56,10 @@ Both participants require the `precice-config.xml` file. Since we provide both a
 
 After the first results are written (a new time directory will be created), you may [visualize the results](Visualization).
 
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.
+
 [1] M. Vynnycky, S. Kimura, K. Kanev, and I. Pop. Forced convection heat transfer from
 a flat plate: the conjugate problem. International Journal of Heat and Mass Transfer,
 41(1):45 – 59, 1998.
