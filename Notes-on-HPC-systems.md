@@ -15,7 +15,7 @@ The [yaml-cpp](https://github.com/jbeder/yaml-cpp) library is not available thro
 When running CMake, check the compiler versions for C and C++. If they are different than the ones you need (e.g. 4.8.5 instead of 5), you can specify the compilers explicitly. Assuming that running `gcc --version` and `c++ --version` return the version you actually want to use, you can enforce them like this:
 
 ```
-CC=gcc CXX=c++ cmake -DBUILDSHAREDLIBS=ON ..
+CC=gcc CXX=c++ cmake -DBUILD_SHARED_LIBS=ON ..
 ```
 
 ### Notes on the OpenFOAM modules
