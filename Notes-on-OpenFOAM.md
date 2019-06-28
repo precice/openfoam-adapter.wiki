@@ -4,12 +4,14 @@ OpenFOAM is project with long history and many forks and we try to support sever
 
 The following OpenFOAM versions have been tested and are known to work out-of-the-box with this adapter:
 
+* [OpenFOAM v1906 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1906/)
 * [OpenFOAM v1812 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1812/)
 * [OpenFOAM v1806 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1806/)
 * [OpenFOAM v1712 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1712/)
 * [OpenFOAM 5.0 - openfoam.org](https://openfoam.org/version/5-0/), build 5.x-197d9d3bf20a (30/10/2017)
 * [OpenFOAM v1706 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1706/)
 * [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/)
+* [OpenFOAM 4.0 - openfoam.org](https://openfoam.org/version/4-0/)
 
 We are looking for a [nice way to support multiple versions at the same time](https://github.com/precice/openfoam-adapter/issues/32). In the meantime, the following OpenFOAM versions work but are seen as special cases:
 
