@@ -157,7 +157,28 @@ The name `preCICE_Adapter` can be arbitrary.
 
 ## Advanced configuration
 
-These additional parameters may only concern some users is special cases. Keep reading if you want to use an incompressible or basic solver for conjugate heat transfer, if you are using a solver with different variable names (e.g. a multiphase solver) or if you are trying to debug a simulation.
+These additional parameters may only concern some users is special cases. Keep reading if you want to use nearest-projection mappings, an incompressible or basic solver for conjugate heat transfer, if you are using a solver with different variable names (e.g. a multiphase solver) or if you are trying to debug a simulation.
+
+### Nearest-projection mapping
+Support for nearest-projection mappings is detailed described in the [nearest-projection tutorial case](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam_nearest-projection). Necessary changes in the adapter configuration file are repeated here for the sake of completeness. 
+
+We have introduced a new boolean, to steer the evaluation of mesh connectivity:
+```c++
+interfaces:
+- mesh: Solid-Mesh-Centers
+  locations: faceCenters   # optional, defaults to faceCenters
+  provideMeshConnectivity: false
+  patches:
+  - interface
+  read-data: Temperature
+- mesh: Fluid-Mesh-Nodes
+  locations: faceNodes # optional, defaults to faceCenters
+  provideMeshConnectivity: true
+  patches:
+  - interface
+  write-data: Temperature
+```
+Note that `provideMeshConnectivity` can only be used with `locations: faceNodes`. Even if your data is associated to `faceCenters`, you can select `faceNodes` as locations type, since data is interpolated from faces to nodes. Also, connectivity is only needed and supported for write-data. Therefore, you need to split your interface in a 'read' and a 'write' part as shown above.
 
 ### Additional properties for some solvers
 
