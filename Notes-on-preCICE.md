@@ -15,7 +15,9 @@ some specific features are not yet fully supported.
 
 ### Nearest-projection mapping
 
-The nearest-projection mapping in the adapter is for CHT cases fully supported. Details can be found in the [nearest-projection tutorial case](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam_nearest-projection). For FSI cases, the adapter calculates the Fluid part. However, in standard FSI calculations, the Solid participants needs to provide mesh connectivity information. Hence, the connectivity in the Fluid participant is not needed. Therefore, it is also not supported in the adapter.
+The nearest-projection mapping in the adapter is for CHT cases fully supported. Details can be found in the [nearest-projection tutorial case](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam_nearest-projection).
+
+For FSI cases, OpenFOAM acts as a fluid participant and in standard FSI calculations, only the Solid participant needs to provide mesh connectivity information. Hence, the connectivity in the Fluid participant is not needed and it is not implemented for FSI.
 
 ### Checkpointing
 
