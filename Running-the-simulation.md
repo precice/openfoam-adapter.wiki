@@ -28,6 +28,6 @@ After a few seconds/minutes, the simulation will end:
 
 Alternatively, you may start everything in one terminal, using the `Allrun` script. This script waits for both participants to exit and stores their output in the log files `Fluid.log` and `Solid.log`. You may inspect these files at runtime in another terminal using e.g. `tail -f Solid.log`.
 
-After you run the tutorial in serial, you can also try it also in parallel! The case is already set up and the script `Allrun_parallel` does everything for you. In the parallel case, the configuration file `precice-config_parallel.xml` is used, which incorporates all the changes described in the [preCICE wiki page: Changes for Parallel Solvers](https://github.com/precice/precice/wiki/Changes-for-Parallel-Solvers).
+After have you run the tutorial in serial, you can also try to run it in parallel! The case is already set up and the script `Allrun_parallel` does everything for you. In the parallel case, the configuration file `precice-config_parallel.xml` is used, which incorporates all the changes described in the [preCICE wiki page: Changes for Parallel Solvers](https://github.com/precice/precice/wiki/Changes-for-Parallel-Solvers).
 
 After running the simulation, execute `./Allclean` if you want to clean-up.
