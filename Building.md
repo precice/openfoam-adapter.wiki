@@ -7,7 +7,7 @@ To build the adapter, you need to install a few dependencies and then execute th
 3. Install the latest [yaml-cpp](https://github.com/jbeder/yaml-cpp) headers and shared library.
     * It is important that you get a version compiled with C++11 specifications ([read why](https://github.com/precice/openfoam-adapter/issues/83#issuecomment-558622094)). The easiest would be to install yaml-cpp 0.6.0 or newer.
     * If you are using a recent version of Ubuntu, you are looking for the package `libyaml-cpp-dev`. For example, run `sudo apt install libyaml-cpp-dev`.
-    * If you want to build yaml-cpp from source, **you may need to build it as a _shared_ library** (`cmake -DBUILD_SHARED_LIBS=ON`). You also need to set it in your `CPLUS_INCLUDE_PATH` and `LD_LIBRARY_PATH`:
+    * If you want to build yaml-cpp from source, **you may need to build it as a _shared_ library** (check the instructions for the version you're buidling). You also need to set it in your `CPLUS_INCLUDE_PATH` and `LD_LIBRARY_PATH`:
       ```
       export CPLUS_INCLUDE_PATH="path/to/yaml-cpp/include:${CPLUS_INCLUDE_PATH}"
       export LD_LIBRARY_PATH="path/to/yaml-cpp/build:${LD_LIBRARY_PATH}"
