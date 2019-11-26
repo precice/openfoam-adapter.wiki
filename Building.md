@@ -2,7 +2,7 @@ To build the adapter, you need to install a few dependencies and then execute th
 
 ## Dependencies
 1. Install [a compatible OpenFOAM distribution](Notes-on-OpenFOAM).
-2. Install the [preCICE](https://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Building).
+2. Install the [preCICE](https://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Get-preCICE).
     * If you want to use preCICE as a static library, check and adjust its dependencies in `Allwmake` (`ADAPTER_PRECICE_DEP`).
 3. Install the latest [yaml-cpp](https://github.com/jbeder/yaml-cpp) headers and shared library.
     * It is important that you get a version compiled with C++11 specifications ([read why](https://github.com/precice/openfoam-adapter/issues/83#issuecomment-558622094)). The easiest would be to install yaml-cpp 0.6.0 or newer.
