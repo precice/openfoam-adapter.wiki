@@ -205,7 +205,9 @@ and depends on the density (`rho [ 1 -3  0  0 0 0 0 ]`) and heat capacity (`Cp  
 
 #### Fluid-structure interaction
 
-Currently, the adapter's FSI functionality only supports incompressible solvers. In this context, it tries to read uniform values for the kinematic viscosity and density from the `constant/transportProperties` dictionary:
+The adapter's FSI functionality supports both compressible and incompressible solvers.
+
+For incompressible solvers, it tries to read uniform values for the kinematic viscosity and density from the `constant/transportProperties` dictionary:
 ```c++
 nu              nu [ 0 2 -1 0 0 0 0 ] 1e-03;
 rho             rho [1 -3 0 0 0 0 0] 1e-0;
