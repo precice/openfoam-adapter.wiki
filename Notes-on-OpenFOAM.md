@@ -4,6 +4,7 @@ OpenFOAM is project with long history and many forks and we try to support sever
 
 The following OpenFOAM versions have been tested and are known to work out-of-the-box with this adapter:
 
+* [OpenFOAM v1912 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1912/) ([updates to laplacianFoam](https://develop.openfoam.com/Development/openfoam/commit/d04de0d481096c922b0e7116f3e8ffadfa386c47) not yet ported)
 * [OpenFOAM v1906 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1906/)
 * [OpenFOAM v1812 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1812/)
 * [OpenFOAM v1806 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1806/)
