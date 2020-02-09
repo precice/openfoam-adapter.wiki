@@ -15,8 +15,8 @@ OpenFOAM reads several configuration files, which are included in a [case direct
     * `controlDict`: Time step length, end time, output settings etc
     * `fvSchemes`: Finite Volume Schemes - the numerical schemes
     * `fvSolution`: Finite Volume Solution - the numerical solvers' parameters
+    * `preciceDict`: Our adapter's configuration file
 * `Fluid.foam`: An empty file that serves as a reference to ParaView
-* `precice-adapter-config.yml`: Our adapter's configuration file
 
 Let's see the most relevant files in more details.
 
@@ -171,31 +171,52 @@ Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide
 
 ## The adapter's configuration file
 
-The [precice-adapter-config.yml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/precice-adapter-config.yml) file needs to be in the top of the case directory. In this case, it contains the following:
+The [preciceDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/preciceDict) file needs to be in the `system/` directory. In this case, it contains the following:
 
 ```yaml
-participant: Fluid
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      preciceDict;
+}
 
-precice-config-file: precice-config.xml
+preciceConfig "precice-config.xml";
 
-interfaces:
-- mesh: Fluid-Mesh
-  patches:
-  - interface
-  write-data: Temperature
-  read-data: Heat-Flux
+participant Fluid;
 
-CHTenabled: true
+modules (CHT);
+
+interfaces
+{
+  Interface1
+  {
+    mesh              Fluid-Mesh;
+    patches           (interface);
+    
+    readData
+    (
+      Heat-Flux
+    );
+    
+    writeData
+    (
+      Temperature
+    );
+  };
+};
 ```
 
-The preCICE configuration file is named `precice-config.xml` (see [precice-config_serial.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config_serial.xml)) and is located in the parent directory, where both simulations are started from. The contents of the adapter's configuration file need to be consistent with those of the preCICE configuration file. This file is described in the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
+The preCICE configuration file is named `precice-config.xml` (see [precice-config.xml](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/precice-config.xml)) and is located in the parent directory, where both simulations are started from. The contents of the adapter's configuration file need to be consistent with those of the preCICE configuration file. This file is described in the [preCICE wiki](https://github.com/precice/precice/wiki/Configuration).
 
 In this case, we only have one interface. In this, we use the mesh `Fluid-Mesh` (defined in the `precice-config.xml`). The only OpenFOAM boundary patch that takes part in this interface is named `interface` (defined in the [system/blockMeshDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/blockMeshDict)).
 
 We want to perform a Dirichlet-Neumann coupling. We specify that the Fluid participant should write temperatures and it should read heat fluxes. Therefore:
-* We set `write-data: Temperature` and `read-data: Heat-Flux` for the Fluid.
+* We set `writeData: Temperature` and `readData: Heat-Flux` for the Fluid.
 * We set `type fixedGradient` for the temperature at the interface for the Fluid.
-* We set `write-data: Heat-Flux` and `read-data: Temperature` for the Solid.
+* We set `writeData: Heat-Flux` and `readData: Temperature` for the Solid.
 * We set `type fixedValue` for the temperature at the interface for the Solid.
 
 Read more at the [adapter's configuration](Configuration) page.

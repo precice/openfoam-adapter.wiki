@@ -1,12 +1,8 @@
 ## Compatible preCICE versions
 
-[preCICE 1.0.0](https://github.com/precice/precice/releases/tag/v1.0.0) (November 9, 2017) is known to work with the adapter. Newer versions should also be compatible.
+The latest version of the adapter is always designed for the latest version of preCICE. In particular, the adapter works with preCICE v2, but not with preCICE v1 anymore. 
 
-Please remember: 
-* If you are using preCICE as a shared library, you need to have it added in your `LD_LIBRARY_PATH`.
-* If you are using preCICE as a static library, you need to specify its dependencies when [building the adapter](https://github.com/precice/openfoam-adapter/wiki/Building).
-
-These are described in the [building instructions of preCICE](https://github.com/precice/openfoam-adapter/wiki/Building).
+Please remember: If you are using preCICE as a static library, you need to specify its dependencies when [building the adapter](https://github.com/precice/openfoam-adapter/wiki/Building). These are described in the [building instructions of preCICE](https://github.com/precice/openfoam-adapter/wiki/Building).
 
 ## Notes on preCICE features
 
@@ -35,9 +31,5 @@ available, it is not tracked and a warning is reported. Please let us
 know if this happens in any other case. (See [issue #4](https://github.com/precice/openfoam-adapter/issues/4))
 
 You may also disable the evaluation of the boundaries after
-reading a checkpoint, by using the `evaluateBoundaries: No` option.
-Additionally, you may disable the checkpointing completely,
-by using the `disableCheckpointing: Yes` option. This tricks preCICE
-by not adding any fields to the checkpoints. You may use this only
-for development purposes, as implicit coupling should always be used
-with checkpointing. (See [Configuration](Configuration))
+reading a checkpoint, by using the `evaluateBoundaries false` option.
+(See [Configuration](Configuration))

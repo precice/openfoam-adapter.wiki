@@ -23,7 +23,7 @@ Fluid flow: **OpenFOAM**, solver buoyantPimpleFoam. This is an open-source solve
 
 Heat transfer on the solid: **OpenFOAM**, solver laplacianFoam. This is an open-source solver that can solve the thermal diffusion in a solid.
 
-The tutorial is prepared for OpenFOAM 5.0 from openfoam.org. OpenFOAM v1706 from openfoam.com is also compatible.
+The tutorial is prepared for OpenFOAM 5.0 from openfoam.org. OpenFOAM v1706 from openfoam.com, as well as newer versions of both variants are also compatible.
 
 [OpenFOAM website](https://openfoam.org/) (variant from The OpenFOAM Foundation)
 

@@ -4,23 +4,13 @@ To build the adapter, you need to install a few dependencies and then execute th
 1. Install [a compatible OpenFOAM distribution](Notes-on-OpenFOAM).
 2. Install the [preCICE](https://www.precice.org/) headers and library, following its [building instructions](https://github.com/precice/precice/wiki/Get-preCICE).
     * If you want to use preCICE as a static library, check and adjust its dependencies in `Allwmake` (`ADAPTER_PRECICE_DEP`).
-3. Install the latest [yaml-cpp](https://github.com/jbeder/yaml-cpp) headers and shared library.
-    * It is important that you get a version compiled with C++11 specifications ([read why](https://github.com/precice/openfoam-adapter/issues/83#issuecomment-558622094)). The easiest would be to install yaml-cpp 0.6.0 or newer.
-    * If you are using a recent version of Ubuntu, you are looking for the package `libyaml-cpp-dev`. For example, run `sudo apt install libyaml-cpp-dev`.
-    * If you want to build yaml-cpp from source, **you may need to build it as a _shared_ library** (check the instructions for the version you're buidling). You also need to set it in your `CPLUS_INCLUDE_PATH` and `LD_LIBRARY_PATH`:
-      ```
-      export CPLUS_INCLUDE_PATH="path/to/yaml-cpp/include:${CPLUS_INCLUDE_PATH}"
-      export LD_LIBRARY_PATH="path/to/yaml-cpp/build:${LD_LIBRARY_PATH}"
-      ```
 
 ## Adapter
-4. [Download](https://github.com/precice/openfoam-adapter/archive/master.zip) the adapter _or_ (better) install [git](https://git-scm.com/) and clone this repository: `git clone https://github.com/precice/openfoam-adapter.git`.
+3. [Download](https://github.com/precice/openfoam-adapter/archive/master.zip) the adapter _or_ (better) install [git](https://git-scm.com/) and clone this repository: `git clone https://github.com/precice/openfoam-adapter.git`.
     * [Depending on your OpenFOAM version](Notes-on-OpenFOAM), you may need to chang to a different git branch.
-5. Execute the build script: `./Allwmake`.
+4. Execute the build script: `./Allwmake`.
     * See and adjust the configuration in the beginning of the script first, if needed.
     * Check for any error messages and suggestions at the end.
-
-*Note:* If any dependencies are not installed in the standard system paths, the locations of their headers need to be specified in the `CPLUS_INCLUDE_PATH` and of their libraries in the `LIBRARY_PATH` or `LD_LIBRARY_PATH`.
 
 The `-DADAPTER_DEBUG_MODE` flag inside `ADAPTER_PREP_FLAGS` activates additional debug messages. You may also change the target directory or specify the number of threads to use for the compilation. See the comments in `Allwmake` for more.
 
@@ -32,7 +22,7 @@ Next: [configure and load the adapter](https://github.com/precice/openfoam-adapt
 
 The following are common problems that may appear during building the OpenFOAM adapter if something went wrong in the described steps. Make sure to always check for error messages at every step before continuing to the next. 
 
-The `Allwmake` script prints the environment variables it uses in the beginning and it writes the building commands in the file `wmake.log`. Afterwards, it checks (using `ldd`) if the library was linked correctly and writes the output to `ldd.log`. **Please check these files and send them to us through [Gitter](https://gitter.im/precice/Lobby) if you have need help.**
+The `Allwmake` script prints the environment variables it uses in the beginning (as well as in `allwmake.log`) and it writes the building commands in the file `wmake.log`. Afterwards, it checks (using `ldd`) if the library was linked correctly and writes the output to `ldd.log`. **Please check these files and include them in your report if you have need help.**
 
 The most important information in these files is the `-I` and `-L` flags used during compilation and linking.
 
@@ -72,12 +62,8 @@ This is an info/warning message that is printed when WMake tries to distinguish 
 
 ### A header file cannot be found (during compilation)
 
-This is a common problem e.g. when installing dependencies in non-system directories. Make sure to follow the steps described to add your paths to `CPLUS_INCLUDE_PATH` and `LD_LIBRARY_PATH`.
-
-### Boost-related errors
-
-Make sure to install a Boost version compatible with your yaml-cpp version (see the building instructions).
+This is a common problem e.g. when installing dependencies in non-system directories. Have a look in the page [linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE).
 
 ### Rellocation-related errors
 
-Make sure to build both preCICE and yaml-cpp as a shared library (i.e. `.so`, not `.a`).
+Make sure to build both preCICE as a shared library (i.e. `.so`, not `.a`).
