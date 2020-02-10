@@ -69,9 +69,44 @@ for conjugate heat transfer
 can be `Temperature`, `Heat-Flux`, `Sink-Temperature`,
 or `Heat-Transfer-Coefficient`. Values like `Sink-Temperature-Domain1` are also allowed.
 For a Dirichlet-Neumann coupling, the `writeData` and `readData` can be
-either (`Temperature`, `Heat-Flux`) or (`Heat-Flux`, `Temperature`).
-For a Robin-Robin coupling, they can be either (`Heat-Transfer-Coefficient`, `Sink-Temperature`)
-or (`Sink-Temperature`, `Heat-Transfer-Coefficient`).
+either:
+```c++
+readData
+(
+  Heat-Flux
+);
+
+writeData
+(
+  Temperature
+);
+```
+or:
+```c++
+readData
+(
+  Temperature
+);
+
+writeData
+(
+  Heat-Flux
+);
+```
+For a Robin-Robin coupling, we need to write and read both of `Sink-Temperature` and `Heat-Transfer-Coefficient`:
+```c++
+readData
+(
+  Sink-Temperature          // e.g. Sink-Temperature-Solid
+  Heat-Transfer-Coefficient // e.g. Heat-Transfer-Coefficient-Solid
+);
+
+writeData
+(
+  Sink-Temperature          // e.g. Sink-Temperature-Fluid
+  Heat-Transfer-Coefficient // e.g. Heat-Transfer-Coefficient-Fluid
+);
+```
 
 For fluid-structure interaction, `writeData` can only be `Force` (with any postfix), while `readData` can be `Displacement`, as well as `DisplacementDelta` (with any postfix).
 
