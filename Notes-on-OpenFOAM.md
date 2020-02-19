@@ -19,11 +19,10 @@ We are looking for a [nice way to support multiple versions at the same time](ht
 * [OpenFOAM-dev - openfoam.org](https://openfoam.org/version/dev/) (at least version 20191109): A compatible variant of the adapter is provided in the [OpenFOAMdev](https://github.com/precice/openfoam-adapter/tree/OpenFOAMdev) branch. (see [this pull request](https://github.com/precice/openfoam-adapter/pull/36)).
 * [OpenFOAM 7 - openfoam.org](https://openfoam.org/version/7/): A compatible variant of the adapter is provided in the [OpenFOAM7 branch](https://github.com/precice/openfoam-adapter/tree/OpenFOAM7) (see [this pull request](https://github.com/precice/openfoam-adapter/pull/91)).
 * [OpenFOAM 6 - openfoam.org](https://openfoam.org/version/6/): A compatible variant of the adapter is provided in the [OpenFOAM6 branch](https://github.com/precice/openfoam-adapter/tree/OpenFOAM6) (see [this pull request](https://github.com/precice/openfoam-adapter/pull/33)).
+* [OpenFOAM 4.0 - openfoam.org](https://openfoam.org/version/4-0/) and [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/): A compatible variant of the adapter is provided in the [OpenFOAM4 branch]() (see [this pull request](https://github.com/precice/openfoam-adapter/pull/120)). We are considering this version deprecated, so please upgrade to something newer soon.
 
 The following versions are known to be currently _incompatible_:
 
-* [OpenFOAM 4.1 - openfoam.org](https://openfoam.org/version/4-1/) (let us know if you need to use this version)
-* [OpenFOAM 4.0 - openfoam.org](https://openfoam.org/version/4-0/) (let us know if you need to use this version)
 * [OpenFOAM 3.0.1 - openfoam.org](https://openfoam.org/release/3-0-1/) ([see issue](https://github.com/precice/openfoam-adapter/issues/8))
 * [OpenFOAM 2.3.1 - openfoam.org](https://openfoam.org/release/2-3-1/)/[.com](https://www.openfoam.com/download/release-history.php) ([see issue](https://github.com/precice/openfoam-adapter/issues/9))
 * [OpenFOAM v1606+ - openfoam.com](https://www.openfoam.com/releases/openfoam-v1606+/)
