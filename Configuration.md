@@ -331,8 +331,6 @@ CHT
 The adapter also recognizes a few more parameters, which are mainly used in debugging or development.
 These are optional and expect a `true` or a `false` value. Some or all of these options may be removed in the future.
 
-* `evaluateBoundaries false;` prevents the adapter from computing the values on the faces (from the values on the cell centers) after reading a checkpoint.
-
 The user can toggle debug messages at [build time](https://github.com/precice/openfoam-adapter/wiki/Building).
 
 ## Coupling OpenFOAM with 2D solvers
