@@ -108,7 +108,7 @@ writeData
 );
 ```
 
-For fluid-structure interaction, `writeData` can only be `Force` (with any postfix), while `readData` can be `Displacement`, as well as `DisplacementDelta` (with any postfix).
+For fluid-structure interaction, `writeData` can be `Force` or `Stress`, where `Stress` is essentially  force vector scaled by the cell face in spatial coordinates (with any postfix), thus, a conservative quantity as well.`readData` can be `Displacement` and `DisplacementDelta` (with any postfix). `DisplacementDelta` refers to the last coupling time step, which needs to considered in the case of subcycling.
 
 ## Configuration of the OpenFOAM case
 
