@@ -7,7 +7,7 @@ To build the adapter, you need to install a few dependencies and then execute th
 
 ## Adapter
 3. [Download](https://github.com/precice/openfoam-adapter/archive/master.zip) the adapter _or_ (better) install [git](https://git-scm.com/) and clone this repository: `git clone https://github.com/precice/openfoam-adapter.git`.
-    * [Depending on your OpenFOAM version](Notes-on-OpenFOAM), you may need to chang to a different git branch.
+    * [Depending on your OpenFOAM version](Notes-on-OpenFOAM), you may need to change to a different git branch.
 4. Execute the build script: `./Allwmake`.
     * See and adjust the configuration in the beginning of the script first, if needed.
     * Check for any error messages and suggestions at the end.
