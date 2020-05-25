@@ -33,7 +33,7 @@ The tutorial is prepared for OpenFOAM 5.0 from openfoam.org. OpenFOAM v1706 from
 
 For simulating the described case, the following software is necessary:
 
-* [OpenFOAM](https://openfoam.org/version/5-0/): the package that provides the fluid and the solid solvers. If you are using Ubuntu, [precompiled packages](https://openfoam.org/download/5-0-ubuntu/) are available. Similarly, [precompiled packages](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled#environment) for Ubuntu and other distributions are also available for openfoam.com.
+* [OpenFOAM](https://openfoam.org/version/5-0/): the package that provides the fluid and the solid solvers. If you are using Ubuntu, [precompiled packages](https://openfoam.org/download/5-0-ubuntu/) are available. Similarly, [precompiled packages](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled) for Ubuntu and other distributions are also available for openfoam.com.
 
 * [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library.
 
