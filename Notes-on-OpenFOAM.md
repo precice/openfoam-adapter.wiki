@@ -4,6 +4,7 @@ OpenFOAM is project with long history and many forks and we try to support sever
 
 The following OpenFOAM versions have been tested and are known to work out-of-the-box with this adapter:
 
+* [OpenFOAM v2006 - openfoam.com](https://www.openfoam.com/releases/openfoam-v2006/)
 * [OpenFOAM v1912 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1912/)
    * Note: if you are using laplacianFoam in your simulations, please manually set `solverType "basic"`. See [updates to laplacianFoam in OpenFOAM v1912](https://develop.openfoam.com/Development/openfoam/commit/d04de0d481096c922b0e7116f3e8ffadfa386c47) and our issue [#109](https://github.com/precice/openfoam-adapter/issues/109)
 * [OpenFOAM v1906 - openfoam.com](https://www.openfoam.com/releases/openfoam-v1906/)
