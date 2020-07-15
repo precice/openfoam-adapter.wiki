@@ -1,4 +1,16 @@
-OpenFOAM is project with long history and many forks and we try to support several versions and variants. Here you may find a list of compatible versions, as well as notes on some features that may not be supported in a coupled simulation at the moment.
+OpenFOAM is project with long history and many forks and we try to support several versions and variants. Here you may find a summary of how to get OpenFOAM, a list of compatible versions, as well as notes on some features that may not be supported in a coupled simulation at the moment.
+
+## Get OpenFOAM
+
+The easiest way is to get binary packages ([openfoam.com](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled/) / [openfoam.org](https://openfoam.org/download/)) for your Linux distribution. For example, to [get OpenFOAM v2006 on Ubuntu](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled/debian#precompiled-packages-debianubuntu):
+
+```bash
+# Add the signing key, add the repository, update:
+wget -q -O - https://dl.openfoam.com/add-debian-repo.sh | sudo bash
+
+# Install OpenFOAM v2006:
+sudo apt-get install openfoam2006-default
+```
 
 ## Compatible OpenFOAM versions
 
