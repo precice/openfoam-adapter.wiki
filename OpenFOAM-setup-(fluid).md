@@ -167,7 +167,7 @@ functions
 ```
 Here we specify that the solver should load the adapter.
 
-Please refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/) for more information.
+Please refer to the [OpenFOAM User Guide](https://www.openfoam.com/documentation/user-guide/) for more information.
 
 ## The adapter's configuration file
 
