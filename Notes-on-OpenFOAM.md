@@ -36,6 +36,7 @@ We are looking for a [nice way to support multiple versions at the same time](ht
 
 The following versions are known to be currently _incompatible_:
 
+* OpenFOAM 8 (when released): We still need to integrate recent large changes that will be part of the next release (see [issue](https://github.com/precice/openfoam-adapter/issues/129)).
 * [OpenFOAM 3.0.1 - openfoam.org](https://openfoam.org/release/3-0-1/) ([see issue](https://github.com/precice/openfoam-adapter/issues/8))
 * [OpenFOAM 2.3.1 - openfoam.org](https://openfoam.org/release/2-3-1/)/[.com](https://www.openfoam.com/download/release-history.php) ([see issue](https://github.com/precice/openfoam-adapter/issues/9))
 * [OpenFOAM v1606+ - openfoam.com](https://www.openfoam.com/releases/openfoam-v1606+/)
