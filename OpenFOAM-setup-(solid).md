@@ -89,9 +89,9 @@ CHT
 ```
 
 Again, we want to perform a Dirichlet-Neumann coupling. We specify that the Solid participant should write heat fluxes and it should read temperatures. Therefore:
-* We set `writeData: Heat-Flux` and `readData: Temperature` for the Solid.
+* We set `writeData(Heat-Flux);` and `readData(Temperature);` for the Solid.
 * We set `type fixedValue` for the temperature at the interface for the Solid.
-* We set `writeData: Temperature` and `readData: Heat-Flux` for the Fluid.
+* We set `writeData(Temperature);` and `readData(Heat-Flux);` for the Fluid.
 * We set `type fixedGradient` for the temperature at the interface for the Fluid.
 
 Read more at the [adapter's configuration](Configuration) page.
