@@ -1,8 +1,6 @@
 # Tutorial for a coupled simulation with OpenFOAM
 
-This tutorial describes how to run a conjugate heat transfer coupled simulation with OpenFOAM. The files for this tutorial can be found in the [tutorials directory](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam) and are prepared for OpenFOAM 5. [Newer versions are also known to work.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
-
-You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki).
+This tutorial describes how to run a conjugate heat transfer coupled simulation with OpenFOAM. The files for this tutorial can be found in the [tutorials directory](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam). You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki).
 
 ## Case setup
 
@@ -23,19 +21,12 @@ Fluid flow: **OpenFOAM**, solver buoyantPimpleFoam. This is an open-source solve
 
 Heat transfer on the solid: **OpenFOAM**, solver laplacianFoam. This is an open-source solver that can solve the thermal diffusion in a solid.
 
-The tutorial is prepared for OpenFOAM 5.0 from openfoam.org. OpenFOAM v1706 from openfoam.com, as well as newer versions of both variants are also compatible.
-
-[OpenFOAM website](https://openfoam.org/) (variant from The OpenFOAM Foundation)
-
-[OpenFOAM website](https://www.openfoam.com/) (variant from the ESI Group)
-
 ## Step 1: Install required software
 
 For simulating the described case, the following software is necessary:
 
-* [OpenFOAM](https://openfoam.org/version/5-0/): the package that provides the fluid and the solid solvers. If you are using Ubuntu, [precompiled packages](https://openfoam.org/download/5-0-ubuntu/) are available. Similarly, [precompiled packages](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled) for Ubuntu and other distributions are also available for openfoam.com.
-
-* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library.
+* [OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM): the package that provides the fluid and the solid solvers.
+* [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library.
 
 After installing both OpenFOAM and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building).
 
