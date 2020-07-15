@@ -214,9 +214,9 @@ The preCICE configuration file is named `precice-config.xml` (see [precice-confi
 In this case, we only have one interface. In this, we use the mesh `Fluid-Mesh` (defined in the `precice-config.xml`). The only OpenFOAM boundary patch that takes part in this interface is named `interface` (defined in the [system/blockMeshDict](https://github.com/precice/openfoam-adapter/blob/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam/Fluid/system/blockMeshDict)).
 
 We want to perform a Dirichlet-Neumann coupling. We specify that the Fluid participant should write temperatures and it should read heat fluxes. Therefore:
-* We set `writeData: Temperature` and `readData: Heat-Flux` for the Fluid.
+* We set `writeData(Temperature);` and `readData(Heat-Flux);` for the Fluid.
 * We set `type fixedGradient` for the temperature at the interface for the Fluid.
-* We set `writeData: Heat-Flux` and `readData: Temperature` for the Solid.
+* We set `writeData(Heat-Flux);` and `readData(Temperature);` for the Solid.
 * We set `type fixedValue` for the temperature at the interface for the Solid.
 
 Read more at the [adapter's configuration](Configuration) page.
