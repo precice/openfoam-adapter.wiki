@@ -250,7 +250,7 @@ Some solvers may not read all the material properties that are required for a co
 
 For conjugate heat transfer, the adapter assumes that a solver belongs to one of the following categories: _compressible_, _incompressible_, or _basic_. Most of the solvers belong in the _compressible_ category and do not need any additional information. The other two need one or two extra parameters, in order to compute the heat flux.
 
-For **incompressible solvers** (like the buoyantBoussinesqPimpleFoam), you need to add the density and the specific heat in a `CHT` subdictionary of `preciceDict`. For example:
+For **incompressible solvers** (like the buoyantBoussinesqPimpleFoam), you need to add the density, the specific heat, and Prandtl number in a `CHT` subdictionary of `preciceDict`. For example:
 ```c++
 CHT
 {
