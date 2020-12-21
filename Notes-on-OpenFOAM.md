@@ -1,1 +1,1 @@
-We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/adapter-openfoam-support.html.
+We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/adapter-openfoam-support.html).
