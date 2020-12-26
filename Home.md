@@ -1,1 +1,1 @@
-We moved all the pages from this wiki to the [preCICE website](https://www.precice.org/adapter-openfoam-overview.html).
+We moved all the pages from this wiki to the [preCICE website](https://www.precice.org/adapter-openfoam-overview.html). The tutorial [CHT: Flow over a heated plated](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate) is still described here, but it will be moved soon.
